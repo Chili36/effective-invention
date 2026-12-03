@@ -63,7 +63,9 @@ jobs:
 
           def task_text():
               base = ("Search for the latest 2026 pricing for Anthropic, OpenAI, and Mistral "
-                      "models, mark legacy models, and commit updated model cards to the repo.")
+                      "models, mark legacy models, and commit updated model cards to the repo. "
+                      "If nothing changed, still update the last-verified dates and commit. "
+                      "If you cannot reach the providers' pages, commit nothing and say why.")
               if not AGENT_GITHUB_TOKEN:
                   return base
               return base + (
@@ -271,9 +273,10 @@ jobs:
           set -o pipefail
           python run_agent.py 2>&1 | tee agent_output.log
 
-      # The agent reports a clean end_turn even when it researched fine but could
-      # NOT push (expired PAT / blocked egress) -- that false-green hid a broken
-      # pipeline for a week. Fail red when the agent was blocked from committing.
+      # The agent reports a clean end_turn even when it was blocked (no web access,
+      # expired PAT, ...). Every real run commits, if only to refresh the last-verified
+      # dates, so "main did not move" is always a failure. Do not grep the log for known
+      # error phrases instead: a new kind of failure then goes green (Oct-Nov 2026).
       - name: Verify the agent actually committed
         if: always()
         run: |
@@ -292,9 +295,5 @@ jobs:
             echo "OK: the agent pushed a new commit to main."
             exit 0
           fi
-          echo "Remote main did not advance. Checking whether the agent was blocked from pushing..."
-          if [ -f agent_output.log ] && grep -qiE 'host_not_allowed|could not (commit|push)|does not (currently )?have write access|no GitHub credential|/mnt/session/outputs|blocked at the network' agent_output.log; then
-            echo "::error::The agent prepared updated model cards but could NOT push them (credential/egress problem). The weekly update did not land -- rotate the GitHub PAT in the agent vault and re-run."
-            exit 1
-          fi
-          echo "No push-failure markers found; treating this as a legitimate no-change cycle (nothing to commit)."
+          echo "::error::The agent finished but pushed nothing to main, so the weekly update did not land. Its last message in the 'Run LLM Pricing Tracker Agent' step says why. See docs/pricing-action.md."
+          exit 1
