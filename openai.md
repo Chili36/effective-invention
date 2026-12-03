@@ -1,209 +1,253 @@
 # 🟢 OpenAI — Model Cards
 
-> **Last updated:** 2026-10-12
-> **Source:** https://developers.openai.com/api/docs/pricing · https://developers.openai.com/api/docs/models · https://developers.openai.com/api/docs/deprecations · https://openai.com/index/devday-2026-recap/ · https://openai.com/index/introducing-gpt-6-1-sol/ · https://openai.com/index/gpt-6-astra/ · https://openai.com/news
-> **Scraped / verified:** 2026-10-12 — ✅ Re-fetched the live `developers.openai.com/api/docs/pricing`, `/api/docs/models`, and `/api/docs/deprecations` pages directly. **No pricing changes found since the October 7 refresh** — GPT-6 Astra ($10/$50), GPT-6.1 Sol ($2/$10), GPT-6 Luna ($0.10/$0.50), and GPT-5.6 Terra ($2.00/$12.00, re-verified directly via its own model page) all confirmed unchanged. 🆕 **New model found: `gpt-rosalind-discovery`**, a second GPT-Rosalind life-sciences model now listed on the official pricing page at the same trusted-access-only pricing as `gpt-rosalind-research` ($5/$25 per MTok, $0.50 cached). ℹ️ **October 7, 2026 — GPT-6 "Intelligent UI" rolled out to ChatGPT Chat** (Plus/Pro/Business/Enterprise Oct 7, Free/Go Oct 8): lets GPT-6 compose answers with interactive graphics, buttons, forms, and charts. This is a **ChatGPT product/UI feature, not a new API model or a price change** — Work and Codex are unaffected, and OpenAI announced no new API or subscription rate alongside it. ✅ **Re-confirmed: `GPT-6 Cyber` still has not been officially announced, priced, or dated by OpenAI** — remains discovery-only per this tracker's policy; `gpt-5.6-cyber` is still OpenAI's most advanced priced cyber model.
+> **Last updated:** 2026-12-03
+> **Source:** https://developers.openai.com/api/docs/pricing · https://developers.openai.com/api/docs/models · https://developers.openai.com/api/docs/deprecations · https://developers.openai.com/api/docs/guides/latest-model · https://openai.com/index/introducing-gpt-6-1-terra/ · https://openai.com/index/introducing-gpt-6-cyber/ · https://openai.com/index/introducing-images-2-6/ · https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531
+> **Scraped / verified:** 2026-12-03 — ✅ Re-fetched the live `developers.openai.com/api/docs/pricing`, `/api/docs/models`, and `/api/docs/deprecations` pages directly. 🆕 **GPT-6.2 Astra and GPT-6.2 Sol launched November 17, 2026** — the new flagship pair, available in ChatGPT Work, Codex, and the API. GPT-6.2 Astra: **$8.00 input / $40.00 output per MTok** (20% cheaper than GPT-6 Astra's $10/$50) with a deeper cache discount (**$0.40/MTok, 0.05× — up from 0.1×**). GPT-6.2 Sol: **$2.00/$10.00**, same headline price as GPT-6.1 Sol it replaces, same $0.10/MTok cached rate. 🆕 **GPT-6.1 Terra launched** (~November 2026) as a new flagship-tier model at **$1.00 input / $5.00 output per MTok** — 50% cheaper than GPT-5.6 Terra, replacing it as OpenAI's "Default"/balanced model. 🆕 **GPT-6 Cyber launched** (~early November 2026), OpenAI's most capable cybersecurity model yet, at **$20.00/$100.00 per MTok** (Daybreak trusted access) — supersedes GPT-5.6 Cyber. 🆕 **GPT-Rosalind renamed/relaunched as GPT-6 Rosalind** (~October 30, 2026), now **$10.00/$50.00 per MTok** (up from GPT-Rosalind Research/Discovery's $5/$25) — runs on GPT-6 Astra-class weights for trusted life-sciences access. 🆕 **GPT-Image-2.6 (Sunburst/Flare) launched** (~early November 2026), same pricing as GPT-Image-2.5; **GPT-Image-2 is now deprecated** (notice Nov 10, 2026, shuts down Feb 10, 2027). ⚠️ **GPT-5.6 Terra, GPT-5.6 Sol, GPT-5.6 Luna, and GPT-5.6 Cyber no longer appear on the live pricing or model-catalog pages** — fully superseded by GPT-6.1 Terra, GPT-6.2 Sol, GPT-6 Luna, and GPT-6 Cyber respectively; no separate shutdown-date entry for them has appeared on the Deprecations page as of this scrape. ⚠️ **GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini are now deprecated** (notice Oct 14, 2026), shutting down **January 14, 2027** → migrate to `gpt-6-luna`. ⚠️ **`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, and `o3-pro` shut down December 11, 2026** (8 days away) → migrate to `gpt-6.2-sol` / `gpt-6.1-terra` / `gpt-6-luna` per OpenAI's updated mapping. ℹ️ Also newly listed on the Deprecations page: `whisper-1` and legacy transcribe models shut down Feb 26, 2027; `gpt-5.3-codex`/`gpt-5.1`/`gpt-5.4-nano` shut down Apr 1, 2027 (now migrating to `gpt-6.2-sol`/`gpt-6.1-terra`/`gpt-6-luna`); `gpt-realtime-2`/`gpt-live-1` deprecated Dec 1, 2026, shutting down Jun 1, 2027; self-serve fine-tuning job creation now cut off **December 15, 2026** (moved up from Jan 6, 2027).
 
-All prices are **USD per million tokens (MTok)** unless noted. Batch/Flex API gives a flat **50% discount** on all models. Cached input tokens get **50–95% off** depending on model.
+All prices are **USD per million tokens (MTok)** unless noted. Batch API gives a flat **50% discount**. Flex (beta, winding down — not available on GPT-6.1/6.2-generation models) also gives 50% off where still offered. Cached input tokens get **90–95% off** depending on model.
 
-> **Context tiers for GPT-6, GPT-5.6, GPT-5.5, and GPT-5.4:** Standard ("short context") pricing applies for prompts **under ~272K tokens**. The long-context tier applies **2× input / 1.5× output** vs. short-context rates.
+> **Context tiers for GPT-6.x models:** Standard ("short context") pricing applies for prompts **under ~272K tokens**. The long-context tier applies **2× input / 1.5× output** vs. short-context rates.
 >
-> **Service tiers:** Ultrafast (6× standard, GPT-6 Astra only so far), Fast mode (2× standard; renamed from "Priority processing" on July 30, 2026), Standard (default), Batch, and Flex (50% off standard).
+> **Service tiers:** Ultrafast (3× standard for GPT-6.2 Astra/Sol through Feb 28, 2027, then 6×; already 6× for GPT-6 Astra and GPT-6.1 Sol), Fast mode (2× standard; renamed from "Priority processing" July 30, 2026), Standard (default), Batch, and Flex (50% off standard, legacy models only).
 
-> 🆕 **September 29, 2026 — GPT-6.1 Sol launched at OpenAI DevDay 2026, replacing GPT-6 Sol after just 7 days.** OpenAI describes it as delivering "near-Astra intelligence... at one-fifth of Astra's standard input and output token prices." Standard API pricing is **unchanged from GPT-6 Sol** at $2.00 input / $10.00 output per MTok, but **cached input drops 50% to $0.10/MTok** (a 95% discount vs. standard input, up from GPT-6 Sol's 90%). Available immediately to all Plus, Pro, Business, Enterprise, and Edu users in ChatGPT Work and Codex (not yet in plain ChatGPT Chat), and via the API as `gpt-6.1-sol`. On DeepSWE v1.1, it matches GPT-6 Astra at roughly one-fifth of the cost while beating GPT-6 Sol's best score by 6.4 points. Third-party benchmarking (Artificial Analysis) puts it 31% cheaper per task than GPT-6 Sol and 64% cheaper than GPT-5.6 Sol. A **GPT-6.1 Sol · Ultrafast** variant (up to 8× faster token generation in Codex) is "coming soon," unpriced as of this refresh. GPT-6 Sol itself has been fully removed from OpenAI's live pricing and model catalog pages — see Legacy section.
+> 🆕 **November 17, 2026 — GPT-6.2 Astra and GPT-6.2 Sol launched.** Available immediately in ChatGPT Work and Codex (Plus/Pro/Enterprise/Edu) and via the API (`gpt-6.2-astra`, `gpt-6.2-sol`), with Ultrafast speed available to both from day one — and, for the first time, Ultrafast extended to Pro 200 subscribers (starting with Sol). OpenAI says GPT-6.2 Astra "sets new highs on evals across professional work and scientific research at less than a third of the cost per task of GPT-6 Astra," and that on Agents' Last Exam, 6.2 Astra at `xhigh` scores 5.2 points above GPT-6 Astra at `max`, at under half the cost per task. GPT-6 Astra and GPT-6.1 Sol remain fully active (🔄 now replaced).
 >
-> 🆕 **September 29, 2026 — Ultrafast tier priced for GPT-6 Astra.** A new premium speed tier above Fast mode, offering up to 8× faster token generation in Codex and up to 6× in the API. GPT-6 Astra Ultrafast pricing: $60.00 input / $6.00 cached / $75.00 cache write / $300.00 output per MTok (short context), doubling for long context. Available now in the API and in ChatGPT Work/Codex on Pro 500 and Enterprise plans.
+> 🆕 **GPT-6.1 Terra launched**, a new flagship-tier model "a significant step up from GPT-5.6 Terra," combining visual reasoning, precise computer use, and natural writing. Standard API prices are **50% lower than GPT-5.6 Terra and GPT-6.1 Sol**. At medium effort on Agents' Last Exam, OpenAI reports it scores 15 points higher than GPT-5.6 Terra at about ⅓ the cost, and performs on par with GPT-6 Astra at ~⅒ the price per token.
 >
-> 🆕 **September 29, 2026 — Dots launched**, OpenAI's new "always-on" agent product — "remarkably capable, always-on agents built to handle everything," persisting work and context beyond a single chat session. Available on ChatGPT Pro and Business Premium in eligible markets (Enterprise/Edu/Healthcare in opt-in beta). Billed through the ChatGPT subscription, not separately metered per token at this time.
+> 🆕 **GPT-6 Cyber launched**, "a major leap in security research," with a 51% relative improvement on ExploitGym over GPT-5.6 Cyber and a "step function" improvement in staying within authorized scope. Available via OpenAI's Daybreak trusted-access program.
 >
-> 🆕 **September 29, 2026 — New Pro 500 ChatGPT plan** launched, offering 25× the ChatGPT Plus usage allowance and bundled access to Ultrafast.
+> 🆕 **GPT-Rosalind relaunched as GPT-6 Rosalind** (~October 30, 2026) — a frontier reasoning model for biology, drug discovery, and translational medicine, running on GPT-6 Astra-class weights with deployment-level refusal relaxation for trusted/vetted organizations (early adopters reported to include Amgen, Moderna, Novo Nordisk, and Thermo Fisher).
 >
-> 🆕 **September 29, 2026 — OpenAI Private Intelligence announced.** Zero Data Retention with Private Safety Processing is now live, enabling automated safety reviews without giving OpenAI personnel access to underlying content; a Private Inference preview (confidential computing with verifiable controls) is "coming this fall."
+> 🆕 **Images 2.6 launched** (~early November 2026): GPT-Image-2.6 Sunburst and Flare, generating images up to 50% faster than before, plus new GIF generation. Pricing unchanged from GPT-Image-2.5. GPT-Image-2 is now deprecated (shuts down Feb 10, 2027).
 >
-> ⚠️ **`GPT-6 Cyber` did NOT materialize at DevDay.** Despite Fortune's September 24 report that OpenAI was preparing to preview a fourth cybersecurity model at DevDay, the official `openai.com/index/devday-2026-recap/` announcement list contains no mention of it. **GPT-6 Cyber remains unconfirmed and unpriced** — still discovery-only per this tracker's policy; `gpt-5.6-cyber` (Aug 2026) remains OpenAI's most advanced priced cyber model.
+> ⚠️ **GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini deprecated** (notice Oct 14, 2026) — all four shut down **January 14, 2027**, migrating to `gpt-6-luna`.
 >
-> 🆕 **September 22, 2026 — GPT-6 Sol and GPT-6 Luna launched**, expanding the GPT-6 family alongside GPT-6 Astra (launched Sept 3) — both **50% cheaper** than their GPT-5.6 promotional-era predecessors. GPT-6 Sol was itself replaced by GPT-6.1 Sol just 7 days later (see above). **GPT-6 Astra remains OpenAI's best model overall**, unchanged at $10/$50. **There is no GPT-6 Terra** — GPT-5.6 Terra ($2.00/$12.00 per MTok) is confirmed unchanged and remains the live, un-replaced mid-tier "Default" model, directly re-verified via its own model page this refresh. GPT-5.6 Sol's promotional pricing is now confirmed by OpenAI's pricing page to run **"at least through November 21, 2026."**
->
-> ⚠️ **Videos API, Sora-2, and Sora-2-Pro have SHUT DOWN (September 24, 2026).** Confirmed via the official Deprecations page: the Videos API, `sora-2`, `sora-2-pro`, and their dated snapshots were all removed from the API on **September 24, 2026**, with **no replacement model listed**.
->
-> ⚠️ **`o3`, `o3-pro`, and the original GPT-5 launch snapshot family shut down December 11, 2026.** All map to `gpt-5.6-sol`/`terra`/`luna` per OpenAI's official mapping.
->
-> 🆕 **October 1, 2026 — new deprecation wave.** `gpt-5.3-codex`, `gpt-5.1`, and `gpt-5.4-nano` are now deprecated, shutting down **April 1, 2027** (6 months' notice) — migrate to `gpt-6-sol` (codex, 5.1) or `gpt-6-luna` (nano). Legacy text-to-speech models `tts-1`, `tts-1-hd`, and two older `gpt-4o-mini-tts` snapshots are deprecated, shutting down **January 6, 2027** — migrate to `gpt-realtime-2.1-mini`.
->
-> 🆕 **September 15, 2026 — GPT-5.5 retires from ChatGPT, ChatGPT Work, and Codex on October 14, 2026 (API unaffected).**
+> ⚠️ **`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, `o3-pro` shut down December 11, 2026** — OpenAI's updated mapping sends `gpt-5`/`o3`/`o3-pro` → `gpt-6.2-sol`, `gpt-5-mini` → `gpt-6.1-terra`, `gpt-5-nano` → `gpt-6-luna`.
 
 ---
 
 ## ✅ Active / Recommended Models
 
-### GPT-6 Astra *(Flagship — unchanged)*
+### 🆕 GPT-6.2 Astra *(Released November 17, 2026 — New Flagship)*
+
+> OpenAI's most capable model, for the hardest professional and scientific work. Replaces GPT-6 Astra as the top recommendation in the model catalog ("if you're not sure where to start, use GPT-6.2 Astra").
+
+| Field | Value |
+|---|---|
+| **Model ID** | `gpt-6.2-astra` |
+| **Status** | ✅ Active (latest) — **New flagship; replaces GPT-6 Astra** |
+| **Input price (short ctx <272K)** | $8.00 / MTok *(20% cheaper than GPT-6 Astra's $10.00)* |
+| **Cached input (short)** | 📉 **$0.40 / MTok** *(0.05× multiplier — deeper than GPT-6 Astra's 0.1×/$1.00)* |
+| **Cache write (30m)** | $10.00 / MTok |
+| **Cache write (12h)** | $20.00 / MTok |
+| **Output (short ctx)** | $40.00 / MTok *(20% cheaper than GPT-6 Astra's $50.00)* |
+| **Batch (short: input/output)** | $4.00 / $20.00 *(50% off)* |
+| **Fast mode (short: input/output)** | $16.00 / $80.00 *(2×)* |
+| **Ultrafast (short: input/output)** | $24.00 / $120.00 *(3× promotional, through Feb 28, 2027)* → $48.00 / $240.00 *(6× list rate from Mar 1, 2027)* |
+| **Context window** | 1,050,000 tokens |
+| **Max output** | 128,000 tokens |
+| **Knowledge cutoff** | May 18, 2026 |
+| **Reasoning effort** | `low`, `medium`, `high`, `xhigh`, `max` |
+| **Tools** | Functions, Web search, File search, Computer use |
+| **Availability** | ChatGPT Work/Codex (Plus/Pro/Enterprise/Edu), Ultrafast on Pro 200+ · OpenAI API (`gpt-6.2-astra`) · Microsoft Azure/Foundry · AWS Bedrock |
+| **Notable** | Doesn't support Flex processing (`service_tier: flex`); Responses API now drops reasoning items after prefix edits/model downgrades — see migration guide |
+
+---
+
+### 🆕 GPT-6.2 Sol *(Released November 17, 2026 — Everyday Work at Lower Cost)*
+
+> OpenAI's "go-to model for everyday work, from coding to powering agents at scale." Replaces GPT-6.1 Sol as the recommended cost/intelligence balance.
+
+| Field | Value |
+|---|---|
+| **Model ID** | `gpt-6.2-sol` |
+| **Status** | ✅ Active — **Replaces GPT-6.1 Sol** |
+| **Input price (short ctx)** | $2.00 / MTok *(unchanged from GPT-6.1 Sol)* |
+| **Cached input (short)** | $0.10 / MTok *(unchanged — 0.05× multiplier)* |
+| **Cache write (30m)** | $2.50 / MTok |
+| **Cache write (12h)** | $5.00 / MTok |
+| **Output (short ctx)** | $10.00 / MTok *(unchanged from GPT-6.1 Sol)* |
+| **Batch (short: input/output)** | $1.00 / $5.00 *(50% off)* |
+| **Fast mode (short: input/output)** | $4.00 / $20.00 *(2×)* |
+| **Ultrafast (short: input/output)** | $6.00 / $30.00 *(3× promotional, through Feb 28, 2027)* → $12.00 / $60.00 *(6× list rate from Mar 1, 2027)* |
+| **Context window** | 1,050,000 tokens |
+| **Max output** | 128,000 tokens |
+| **Knowledge cutoff** | June 1, 2026 |
+| **Reasoning effort** | `low`, `medium`, `high`, `xhigh`, `max` |
+| **Tools** | Functions, Web search, File search, Computer use |
+| **Availability** | ChatGPT Work/Codex, Ultrafast now also on Pro 200 subscribers · OpenAI API (`gpt-6.2-sol`) |
+| **Notable** | Recommended replacement for the deprecated `gpt-5`, `gpt-5-pro`, `o3`, `o3-pro`, `gpt-5.3-codex`, and `gpt-5.1` |
+
+---
+
+### 🆕 GPT-6.1 Terra *(Released ~November 2026 — Fast, Efficient, 50% Cheaper)*
+
+> "A significant step up from GPT-5.6 Terra," built for visual reasoning, precise computer use, and natural writing. Now part of OpenAI's flagship model lineup alongside Astra, Sol, and Luna.
+
+| Field | Value |
+|---|---|
+| **Model ID** | `gpt-6.1-terra` |
+| **Status** | ✅ Active — **Replaces GPT-5.6 Terra as OpenAI's balanced/"Default" model** |
+| **Input price (short ctx)** | 📉 **$1.00 / MTok** *(50% cheaper than GPT-5.6 Terra's $2.00)* |
+| **Cached input (short)** | $0.05 / MTok |
+| **Cache write (30m)** | $1.25 / MTok |
+| **Cache write (12h)** | $2.50 / MTok |
+| **Output (short ctx)** | 📉 **$5.00 / MTok** *(58% cheaper than GPT-5.6 Terra's $12.00)* |
+| **Batch (short: input/output)** | $0.50 / $2.50 *(50% off)* |
+| **Context window** | 1,050,000 tokens |
+| **Max output** | 128,000 tokens |
+| **Knowledge cutoff** | June 1, 2026 |
+| **Reasoning effort** | `none`, `low`, `medium`, `high`, `xhigh`, `max` |
+| **Tools** | Functions, Web search, File search, Computer use |
+| **Notable** | At medium effort, scores 15 points higher than GPT-5.6 Terra on Agents' Last Exam at ~⅓ the cost; matches GPT-6 Astra at ~⅒ the price per token; at max effort, OpenAI says it's 3×+ more token-efficient than Claude Opus 5.5 at ¼ the price/token (~9× lower cost per task). Official migration target for `gpt-5-mini`. |
+
+---
+
+### GPT-6 Astra *(🔄 Replaced by GPT-6.2 Astra — still active)*
 
 | Field | Value |
 |---|---|
 | **Model ID** | `gpt-6-astra` |
-| **Status** | ✅ Active — **Flagship / best model across the board** |
-| **Input price (short ctx <272K)** | $10.00 / MTok |
+| **Status** | ✅ Active — 🔄 Replaced by GPT-6.2 Astra as flagship (Nov 17, 2026) |
+| **Input price (short ctx)** | $10.00 / MTok |
 | **Cached input (short)** | $1.00 / MTok |
-| **Cache write (short, 1.25×)** | $12.50 / MTok |
+| **Cache write (30m / 12h)** | $12.50 / $25.00 per MTok |
 | **Output (short ctx)** | $50.00 / MTok |
-| **Input price (long ctx >272K)** | $20.00 / MTok |
-| **Cached input (long)** | $2.00 / MTok |
-| **Output (long ctx)** | $75.00 / MTok |
-| **Fast mode (short: input/cached/write/output)** | $20.00 / $2.00 / $25.00 / $100.00 |
-| **🆕 Ultrafast (short: input/cached/write/output)** | $60.00 / $6.00 / $75.00 / $300.00 — up to 6× API speed / 8× in Codex |
-| **Batch/Flex (short: input/cached/write/output)** | $5.00 / $0.50 / $6.25 / $25.00 |
+| **Fast mode (short: input/output)** | $20.00 / $100.00 |
+| **Ultrafast (short: input/output)** | $60.00 / $300.00 *(6× standard)* |
+| **Batch (short: input/output)** | $5.00 / $25.00 |
 | **Context window** | 1,050,000 tokens |
 | **Max output** | 128,000 tokens |
-| **Knowledge cutoff** | April 30, 2026 |
-| **Reasoning effort** | `low`, `medium`, `high`, `xhigh`, `max` — **`none` not supported** |
-| **Availability** | ChatGPT Plus/Pro/Business/Enterprise · GPT-6 Astra Pro · OpenAI API · Microsoft Azure/Foundry · AWS Bedrock |
+| **Also powers** | `gpt-6-astra-law` (legal), `gpt-6-astra-healthcare` (healthcare) at the same $10/$50 rate |
+| **Availability** | ChatGPT Plus/Pro/Business/Enterprise · OpenAI API · Microsoft Azure/Foundry · AWS Bedrock |
 
 ---
 
-### 🆕 GPT-6.1 Sol *(Released September 29, 2026 at DevDay — Replaces GPT-6 Sol after just 7 days)*
-
-> Near-Astra intelligence for agentic coding, computer use, and professional work at one-fifth of Astra's standard token prices. Headline per-token price is unchanged from GPT-6 Sol, but cached input is 50% cheaper and the model substantially closes the gap to GPT-6 Astra on coding and document-understanding benchmarks.
+### GPT-6.1 Sol *(🔄 Replaced by GPT-6.2 Sol — still active)*
 
 | Field | Value |
 |---|---|
 | **Model ID** | `gpt-6.1-sol` |
-| **Status** | ✅ Active — replaces GPT-6 Sol as the "balance intelligence and cost" tier (GPT-6 Sol removed from pricing/model catalog) |
-| **Input (short ctx)** | $2.00 / MTok *(unchanged from GPT-6 Sol)* |
-| **Cached input (short)** | 📉 **$0.10** / MTok *(was GPT-6 Sol's $0.20 — 95% off standard input, up from 90%)* |
-| **Cache write (short, 1.25×)** | $2.50 / MTok |
-| **Output (short ctx)** | $10.00 / MTok *(unchanged from GPT-6 Sol)* |
-| **Input (long ctx)** | $4.00 / MTok |
-| **Cached input (long)** | $0.20 / MTok |
-| **Output (long ctx)** | $15.00 / MTok |
-| **Batch/Flex (short: input/cached/write/output)** | $1.00 / $0.05 / $1.25 / $5.00 |
-| **Fast mode (short: input/cached/write/output)** | $4.00 / $0.20 / $5.00 / $20.00 |
-| **Ultrafast** | "Coming soon" — unpriced as of this refresh |
+| **Status** | ✅ Active — 🔄 Replaced by GPT-6.2 Sol (Nov 17, 2026) |
+| **Input price (short ctx)** | $2.00 / MTok |
+| **Cached input (short)** | $0.10 / MTok |
+| **Output (short ctx)** | $10.00 / MTok |
+| **Batch (short: input/output)** | $1.00 / $5.00 |
+| **Fast mode (short: input/output)** | $4.00 / $20.00 |
 | **Context window** | 1,050,000 tokens |
-| **Max output** | 128,000 tokens |
-| **Knowledge cutoff** | April 30, 2026 |
-| **Reasoning effort** | `low`, `medium`, `high`, `xhigh`, `max` |
-| **Availability** | ChatGPT Work, Codex (Plus/Pro/Business/Enterprise/Edu) · OpenAI API (`gpt-6.1-sol`) — **not yet in plain ChatGPT Chat**; also GA in GitHub Copilot (Pro+/Max/Business/Enterprise) |
-| **Rate limits** | Tier 1: 500 req/min, 500K TPM · Tier 5: 15,000 req/min, 40M TPM |
-| **Notable** | Matches GPT-6 Astra on DeepSWE v1.1 at ~⅕ the cost, beating GPT-6 Sol's best score by 6.4 points; scores higher than Opus 5.5-with-fallbacks on GDP.pdf at under half the cost; Artificial Analysis measures it 31% cheaper per task than GPT-6 Sol and 64% cheaper than GPT-5.6 Sol at max effort; supports Multi-agent subagent spawning with no documented limit |
+| **Also powers** | `gpt-6.1-sol-healthcare` at the same $2/$10 rate |
+| **Availability** | ChatGPT Work, Codex, GitHub Copilot, OpenAI API |
 
 ---
 
-### 🆕 GPT-6 Luna *(Released September 22, 2026 — Cost-Sensitive, High-Volume)*
+### GPT-6 Luna *(✅ Confirmed unchanged — Cost-Sensitive, High-Volume)*
 
 | Field | Value |
 |---|---|
 | **Model ID** | `gpt-6-luna` |
-| **Status** | ✅ Active — cost-sensitive, high-volume workloads; default for ChatGPT Free/Go desktop app |
-| **Input (short ctx)** | 📉 **$0.10** / MTok *(was GPT-5.6 Luna's $0.20 — 50% cheaper)* |
+| **Status** | ✅ Active — most efficient flagship-family model; default for ChatGPT Free/Go desktop app |
+| **Input (short ctx)** | $0.10 / MTok |
 | **Cached input (short)** | $0.01 / MTok |
-| **Output (short ctx)** | 📉 **$0.50** / MTok *(was $1.20 — 58% cheaper)* |
-| **Input (long ctx)** | $0.20 / MTok |
-| **Output (long ctx)** | $0.75 / MTok |
-| **Batch/Flex (short input/output)** | $0.05 / $0.25 |
+| **Output (short ctx)** | $0.50 / MTok |
+| **Batch (short: input/output)** | $0.05 / $0.25 |
 | **Context window** | 1,050,000 tokens |
 | **Max output** | 128,000 tokens |
 | **Knowledge cutoff** | May 18, 2026 |
 | **Reasoning effort** | `none`, `low`, `medium`, `high`, `xhigh`, `max` |
 | **Availability** | ChatGPT Free/Go (desktop app) · ChatGPT Work · Codex · OpenAI API |
-| **Notable** | At max effort, DeepSWE v1.1 score of 66.6% — comparable to Claude Opus 5/Fable 5 at medium effort, at 93%/96% lower cost respectively |
+| **Notable** | Recommended migration target for `gpt-5-nano`, `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini` (all now deprecated); also powers the Decisions API |
 
 ---
 
-### GPT-5.6 Terra *(✅ Confirmed unchanged — mid-tier "Default" model, no GPT-6 equivalent yet)*
+### 🆕 GPT-6 Cyber *(Launched ~early November 2026 — Daybreak Trusted Access)*
 
-> **Directly verified via its dedicated model page (`developers.openai.com/api/docs/models/gpt-5.6-terra`) as of this refresh:** Terra remains fully active and unchanged, still labeled **"Default"** on OpenAI's model catalog. There is no GPT-6 Terra — this model has no successor yet.
+> OpenAI's cybersecurity model for authorized vulnerability research, fix development, and staying within researcher-set scope. Supersedes GPT-5.6 Cyber.
 
 | Field | Value |
 |---|---|
-| **Model ID** | `gpt-5.6-terra` |
-| **Status** | ✅ Active — **Default; balances intelligence and cost; no GPT-6 equivalent** |
-| **Input price** | $2.00 / MTok |
-| **Cached input** | $0.20 / MTok |
-| **Output price** | $12.00 / MTok |
-| **Context window** | 1,050,000 tokens |
-| **Max output** | 128,000 tokens |
-| **Knowledge cutoff** | February 16, 2026 |
-| **Reasoning effort** | `none`, `low`, `medium` (default), `high`, `xhigh`, `max` |
-| **Notable** | "Roughly corresponds to the mini model tier used in earlier GPT-5 families." Still the official migration target for the deprecated `o4-mini` |
+| **Model ID** | `gpt-6-cyber` |
+| **Status** | ✅ Active — Trusted access via OpenAI Daybreak |
+| **Input price** | $20.00 / MTok |
+| **Cached input** | $2.00 / MTok |
+| **Cache write (30m / 12h)** | $25.00 / $50.00 per MTok |
+| **Output price** | $100.00 / MTok |
+| **Notable** | 51% relative improvement over GPT-5.6 Cyber on ExploitGym; "step function" improvement in staying within authorized scope; GPT-5.6 Cyber no longer listed on the live pricing/model pages |
 
 ---
 
-### GPT-5.6 Sol *(⚠️ Superseded for general use by GPT-6.1 Sol — still active, backs Daybreak Blue alias)*
+### 🆕 GPT-6 Rosalind *(Relaunched ~October 30, 2026 — Life Sciences, Trusted Access)*
 
 | Field | Value |
 |---|---|
-| **Model ID** | `gpt-5.6-sol` |
-| **Status** | ⚠️ 🔄 Replaced by GPT-6.1 Sol for general use — still active; also backs `gpt-daybreak-blue-latest` and the `gpt-5.6-cyber` pricing baseline |
-| **Input (short ctx)** | $4.00 / MTok |
-| **Output (short ctx)** | $20.00 / MTok |
-| **Promotional pricing window** | 🆕 Confirmed by OpenAI's pricing page to run **"at least through November 21, 2026"** |
-| **Migration (general use)** | → **`gpt-6.1-sol`** ($2/$10 — 50% cheaper, plus 95%-off cached input) |
-
-### GPT-5.6 Luna *(🔄 Replaced by GPT-6 Luna — still active)*
-
-| Field | Value |
-|---|---|
-| **Model ID** | `gpt-5.6-luna` |
-| **Input/Output price** | $0.20 / $1.20 per MTok |
-| **Migration** | → **`gpt-6-luna`** ($0.10/$0.50) |
+| **Model ID** | `gpt-6-rosalind` |
+| **Status** | ✅ Active — Trusted access only; replaces `gpt-rosalind-research` / `gpt-rosalind-discovery` |
+| **Input price** | $10.00 / MTok *(up from $5.00 for the prior GPT-Rosalind Research/Discovery models)* |
+| **Cached input** | $1.00 / MTok |
+| **Cache write (30m / 12h)** | $12.50 / $25.00 per MTok |
+| **Output price** | $50.00 / MTok |
+| **FedRAMP endpoints** | +10% uplift over global rates |
+| **Notable** | Runs on GPT-6 Astra-class weights with refusal policies relaxed by deployment settings for vetted organizations; reported early adopters include Amgen, Moderna, Novo Nordisk, and Thermo Fisher |
 
 ---
 
-### 🆕 GPT-5.6 Cyber *(Daybreak Program)*
+### Legal & Healthcare model configurations
 
-| Field | Value |
-|---|---|
-| **Model ID** | `gpt-5.6-cyber` |
-| **Status** | ✅ Active — Daybreak Red alias target; vetted-access cybersecurity model |
-| **Input price (short ctx)** | $12.50 / MTok |
-| **Output (short ctx)** | $75.00 / MTok |
-| **Aliases** | `gpt-daybreak-red-latest` → `gpt-5.6-cyber` · `gpt-daybreak-blue-latest` → `gpt-5.6-sol` |
-
----
-
-### GPT-Rosalind Research & Discovery *(Life Sciences — Trusted Access)*
-
-| Field | Value |
-|---|---|
-| **Model ID** | `gpt-rosalind-research` · 🆕 `gpt-rosalind-discovery` |
-| **Status** | ✅ Active — Trusted access only; billing for `gpt-rosalind-research` starts Oct 5, 2026 |
-| **Pricing (both models)** | Input $5.00 / MTok · Output $25.00 / MTok · Cached $0.50 / MTok · no cache-write pricing |
-| **Notable** | 🆕 `gpt-rosalind-discovery` newly confirmed on OpenAI's official pricing page this refresh at identical pricing to `gpt-rosalind-research`; access limited to approved internal research via the trusted-access program |
+| Model | Input | Output | Cached | Notes |
+|---|---|---|---|---|
+| `gpt-6.2-astra-law` | $8.00 | $40.00 | $0.40 | 🆕 New; promotional pricing through Dec 31, 2026 |
+| `gpt-6-astra-law` | $10.00 | $50.00 | $1.00 | Prior generation, still active |
+| `gpt-6.2-astra-healthcare` | $8.00 | $40.00 | $0.40 | 🆕 New; promotional pricing through Dec 31, 2026 |
+| `gpt-6.2-sol-healthcare` | $2.00 | $10.00 | $0.10 | 🆕 New; promotional pricing through Dec 31, 2026 |
+| `gpt-6-astra-healthcare` | $10.00 | $50.00 | $1.00 | Prior generation, still active |
+| `gpt-6.1-sol-healthcare` | $2.00 | $10.00 | $0.10 | Prior generation, still active |
+| `chat-latest` | $5.00 | $30.00 | $0.50 | ChatGPT-specific model mapping |
 
 ---
 
-### GPT-5.5 *(still fully active in the API — retiring from ChatGPT/Codex Oct 14, 2026)*
+### ⚠️ GPT-5.6 Terra / Sol / Luna / Cyber *(no longer listed on pricing/model pages — presumed superseded)*
+
+> As of this scrape, GPT-5.6 Terra, GPT-5.6 Sol, GPT-5.6 Luna, and GPT-5.6 Cyber no longer appear anywhere on `developers.openai.com/api/docs/pricing` or `/api/docs/models`, replaced in the flagship/specialized line-ups by GPT-6.1 Terra, GPT-6.2 Sol, GPT-6 Luna, and GPT-6 Cyber respectively. **No dedicated shutdown-date entry for the GPT-5.6 family has appeared on the Deprecations page yet** — their precise lifecycle status (silently retired vs. still callable but unlisted) is unconfirmed. Treat as superseded and migrate.
+
+| Model | Last confirmed pricing (Oct 12, 2026) | Migration |
+|---|---|---|
+| `gpt-5.6-terra` | $2.00 / $12.00 | → `gpt-6.1-terra` ($1.00/$5.00 — 50%+ cheaper) |
+| `gpt-5.6-sol` | $4.00 / $20.00 | → `gpt-6.2-sol` ($2.00/$10.00 — 50% cheaper) |
+| `gpt-5.6-luna` | $0.20 / $1.20 | → `gpt-6-luna` ($0.10/$0.50) |
+| `gpt-5.6-cyber` | $12.50 / $75.00 | → `gpt-6-cyber` (Daybreak) |
+
+---
+
+### GPT-5.5 *(no longer listed on the live pricing page — last confirmed pricing retained)*
 
 | Field | Value |
 |---|---|
 | **Model ID** | `gpt-5.5` |
-| **Status** | ✅ Active on the API — ⚠️ retiring from ChatGPT, ChatGPT Work, and Codex October 14, 2026 (API-key access unaffected) |
-| **Input price (std/long ctx)** | $5.00 / $10.00 per MTok |
-| **Output price (std/long ctx)** | $30.00 / $45.00 per MTok |
+| **Status** | ⚠️ Removed from ChatGPT/ChatGPT Work/Codex Oct 14, 2026; not deprecated on the Deprecations page, but no longer shown on the redesigned pricing/model-catalog pages |
+| **Input/Output price (last confirmed)** | $5.00 / $30.00 (short ctx), $10.00 / $45.00 (long ctx) per MTok |
 | **Context window** | 1,000,000 tokens |
-| **Notable** | Now priced higher than GPT-6 Sol ($5/$30 vs. Sol's $2/$10) |
+| **Migration** | → `gpt-6.2-sol` |
 
-### GPT-5.5 Pro / GPT-5.4 family / GPT-4.1 family / o3 / o3-pro
+### GPT-5.5 Pro / GPT-5.4 family / GPT-4.1 family *(not on the redesigned pricing page — last confirmed pricing; GPT-4.1/4.1 mini now formally deprecated)*
 
-| Model | Input (std/long) | Output (std/long) | Context | Notes |
+| Model | Input (std/long) | Output (std/long) | Context | Status |
 |---|---|---|---|---|
-| `gpt-5.5-pro` | $30.00 / $60.00 | $180.00 / $270.00 | 1,000,000 | Ultra-Premium |
-| `gpt-5.4` | $2.50 / $5.00 | $15.00 / $22.50 | 1,000,000 | Value mid-tier |
-| `gpt-5.4-pro` | $30.00 / $60.00 | $180.00 / $270.00 | 1,050,000 | Superseded by GPT-5.5 Pro at same price |
-| `gpt-5.4-mini` | $0.75 | $4.50 | 400,000 | GPT-6 Luna undercuts it dramatically |
-| `gpt-5.4-nano` | $0.20 | $1.25 | 400,000 | Budget/high-volume |
-| `gpt-4.1` | $2.00 | $8.00 | 1,040,000 | Recommended for long-context |
-| `gpt-4.1-mini` | $0.40 | $1.60 | 1,000,000 | Balanced, long-context budget |
-| `o3` | $2.00 | $8.00 | 200,000 | ⚠️ `o3-2025-04-16` shuts down Dec 11, 2026 → `gpt-6-sol` |
-| `o3-pro` | $20.00 | $80.00 | 200,000 | ⚠️ `o3-pro-2025-06-10` shuts down Dec 11, 2026 → `gpt-6-sol` (`reasoning.mode: pro`) |
+| `gpt-5.5-pro` | $30.00 / $60.00 | $180.00 / $270.00 | 1,000,000 | Last confirmed Oct 12; not on new pricing page |
+| `gpt-5.4` | $2.50 / $5.00 | $15.00 / $22.50 | 1,000,000 | Last confirmed Oct 12; not on new pricing page |
+| `gpt-5.4-pro` | $30.00 / $60.00 | $180.00 / $270.00 | 1,050,000 | Last confirmed Oct 12; not on new pricing page |
+| `gpt-5.4-mini` | $0.75 | $4.50 | 400,000 | Last confirmed Oct 12; not on new pricing page |
+| `gpt-5.4-nano` | $0.20 | $1.25 | 400,000 | ⚠️ Deprecated Oct 1, 2026 — shuts down **Apr 1, 2027** → `gpt-6-luna` |
+| `gpt-4.1` | $2.00 | $8.00 | 1,040,000 | ⚠️ **Newly deprecated (notice Oct 14, 2026) — shuts down Jan 14, 2027** → `gpt-6-luna` |
+| `gpt-4.1-mini` | $0.40 | $1.60 | 1,000,000 | ⚠️ **Newly deprecated (notice Oct 14, 2026) — shuts down Jan 14, 2027** → `gpt-6-luna` |
+| `gpt-4o` | — | — | 128,000 | ⚠️ **Newly deprecated (notice Oct 14, 2026) — shuts down Jan 14, 2027** → `gpt-6-luna` |
+| `gpt-4o-mini` | — | — | 128,000 | ⚠️ **Newly deprecated (notice Oct 14, 2026) — shuts down Jan 14, 2027** → `gpt-6-luna` |
 
 ---
 
 ## 🎙️ Multimodal, Realtime & Specialized Models
 
-### GPT-Live-1 *(Full-Duplex Voice)*
+### GPT-Live-1.1 *(Full-Duplex Voice)*
 
-$0.05/minute, billed per second. Backend reasoning/tool-calling model billed separately at standard token rates.
+$0.05/minute active, $0.02/minute standby — billed per second. Backend reasoning/tool-calling model billed separately at standard token rates. `gpt-live-1` deprecated Dec 1, 2026, shuts down Jun 1, 2027 → `gpt-live-1.1`.
 
 ### GPT-Realtime-2.1 / GPT-Realtime-2.1-mini
 
@@ -211,26 +255,26 @@ $0.05/minute, billed per second. Backend reasoning/tool-calling model billed sep
 |---|---|---|---|---|
 | `gpt-realtime-2.1` | Audio | $32.00 | $0.40 | $64.00 |
 | | Text | $4.00 | $0.40 | $24.00 |
-| | 🆕 Image | $5.00 | $0.50 | — |
+| | Image | $5.00 | $0.50 | — |
 | `gpt-realtime-2.1-mini` | Audio | $10.00 | $0.30 | $20.00 |
 | | Text | $0.60 | $0.06 | $2.40 |
-| | 🆕 Image | $0.80 | $0.08 | — |
+| | Image | $0.80 | $0.08 | — |
 
-### 🆕 GPT-Realtime-Translate *(Streaming speech-to-speech translation)*
+`gpt-realtime-2` deprecated Dec 1, 2026, shuts down Jun 1, 2027 → `gpt-realtime-2.1`.
 
-$0.034 / minute — new model confirmed on the official pricing page this refresh.
+### GPT-Realtime-Translate *(Streaming speech-to-speech translation)*
 
-### GPT-Image-2.5 Sunburst / Flare *(Flagship Image Models)*
+$0.034 / minute.
 
-Image $8.00 in / $2.00 cached / $30.00 out · Text $5.00 in / $1.25 cached (per MTok)
+### 🆕 GPT-Image-2.6 Sunburst / Flare *(Launched ~early November 2026 — Images 2.6)*
 
-### GPT-Image-2 *(Value Tier — Repriced 50% Cheaper)*
+Image $8.00 in / $2.00 cached / $30.00 out · Text $5.00 in / $1.25 cached (per MTok) — pricing unchanged from GPT-Image-2.5 Sunburst/Flare, which remain active at the same rate. Up to 50% faster generation and new GIF creation support.
 
-Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per MTok)
+### GPT-Image-2 *(⚠️ Deprecated Nov 10, 2026 — shuts down February 10, 2027)*
+
+Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per MTok). Migrate to `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`.
 
 ### ⚠️ Video generation — Sora-2 / Sora-2-Pro *(❌ SHUT DOWN September 24, 2026)*
-
-> Confirmed via the official Deprecations page (notice issued March 24, 2026): the **Videos API**, `sora-2`, `sora-2-pro`, and dated snapshots `sora-2-2025-10-06`, `sora-2-2025-12-08`, `sora-2-pro-2025-10-06` were all removed from the API on **September 24, 2026**. **No replacement model is listed** ("---" for recommended replacement in OpenAI's own table). This date has now passed — any workload still calling these model IDs is broken.
 
 | Model | Size | Price/sec (standard) | Price/sec (batch) | Shutdown |
 |---|---|---|---|---|
@@ -239,14 +283,14 @@ Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per
 
 ### Transcription Models
 
-| Model | Pricing |
-|---|---|
-| `gpt-transcribe` | $0.0045 / minute |
-| `gpt-live-transcribe` | $0.017 / minute |
-| 🆕 `gpt-realtime-whisper` | $0.017 / minute — streaming speech-to-text, distinct from legacy `whisper-1` |
-| `gpt-4o-transcribe` | $2.50 input / $10.00 output per MTok (~$0.006/min) — ⚠️ deprecated Aug 26, 2026, shuts down Feb 26, 2027 |
-| `gpt-4o-mini-transcribe` | $1.25 input / $5.00 output per MTok (~$0.003/min) — ⚠️ deprecated Aug 26, 2026, shuts down Feb 26, 2027 |
-| `whisper-1` | ⚠️ deprecated Aug 26, 2026, shuts down Feb 26, 2027 → `gpt-live-transcribe` or `gpt-transcribe` |
+| Model | Pricing | Status |
+|---|---|---|
+| `gpt-transcribe` | $0.0045 / minute | ✅ Active |
+| `gpt-live-transcribe` | $0.017 / minute | ✅ Active |
+| `gpt-realtime-whisper` | $0.017 / minute | ✅ Active |
+| `gpt-4o-transcribe` | $2.50 input / $10.00 output per MTok | ⚠️ Deprecated Aug 26, 2026 — shuts down **Feb 26, 2027** → `gpt-live-transcribe`/`gpt-transcribe` |
+| `gpt-4o-mini-transcribe` | $1.25 input / $5.00 output per MTok | ⚠️ Deprecated Aug 26, 2026 — shuts down **Feb 26, 2027** |
+| `whisper-1` | — | ⚠️ Deprecated Aug 26, 2026 — shuts down **Feb 26, 2027** → `gpt-live-transcribe`/`gpt-transcribe` |
 
 ### Deep Research / Computer Use / Codex
 
@@ -255,7 +299,7 @@ Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per
 | `o3-deep-research` | $5.00 | $20.00 |
 | `o4-mini-deep-research` | $1.00 | $4.00 |
 | `computer-use-preview` | $1.50 | $6.00 |
-| `gpt-5.3-codex` | $1.75 (cached $0.175) | $14.00 |
+| `gpt-5.3-codex` | $1.75 (cached $0.175) | $14.00 — ⚠️ deprecated, shuts down **Apr 1, 2027** → `gpt-6.2-sol` |
 
 ---
 
@@ -267,19 +311,20 @@ Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per
 | **Web search preview** (non-reasoning, non-preview) | $25.00 / 1K calls; content tokens free |
 | **Containers** | $0.03 (1GB) / $0.12 (4GB) / $0.48 (16GB) / $1.92 (64GB) per 20-min session |
 | **File search storage / tool call** | $0.10 / GB-day · $2.50 / 1K calls |
-| **GPT-Live-1 voice sessions** | $0.05 / minute |
+| **GPT-Live-1.1 voice sessions** | $0.05/min active, $0.02/min standby |
 | **Agents API** | No additional fee — standard token/tool rates apply |
-| 🆕 **Decisions API** (public beta, Oct 5, 2026) | Powered by `gpt-6-luna` — $0.10/MTok input only; no cache-read, cache-write, or output-token charges |
+| **Decisions API** | Powered by `gpt-6-luna` — $0.10/MTok input only; no cache-read, cache-write, or output-token charges |
+| **Background mode (2h/8h completion window)** | Eligible GPT-6.2 Astra/Sol, GPT-6.1 Terra, and GPT-6 Luna requests: 30% off Standard (2h window), 40% off Standard (8h window) |
 
 ---
 
-## 💰 Fine-tuning *(platform winding down)*
+## 💰 Fine-tuning *(platform winding down — cutoff moved up)*
 
 | Date | Update |
 |---|---|
 | May 7, 2026 | New-user fine-tuning creation restricted |
 | July 2, 2026 | Job creation restricted to orgs with fine-tuned-model inference in the past 60 days |
-| **January 6, 2027** | Active existing customers can no longer create new fine-tuning jobs. Inference on fine-tuned models continues until the underlying base model is deprecated. |
+| **December 15, 2026** | 🆕 **New cutoff** (moved up from Jan 6, 2027): no organization can create new self-serve fine-tuning jobs after this date. Inference on existing fine-tuned models continues until the underlying base model is deprecated. |
 
 ---
 
@@ -287,53 +332,47 @@ Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per
 
 ### ❌ SHUT DOWN — Videos API, Sora-2, Sora-2-Pro *(shut down September 24, 2026)*
 
-| Model / system | Shutdown | Replacement |
-|---|---|---|
-| Videos API | ❌ Sept 24, 2026 (passed) | — (none listed) |
-| `sora-2` (+ dated snapshots) | ❌ Sept 24, 2026 (passed) | — (none listed) |
-| `sora-2-pro` (+ dated snapshots) | ❌ Sept 24, 2026 (passed) | — (none listed) |
+No replacement listed.
 
-### ⚠️ DEPRECATED — GPT-5 snapshot family, o3, and o3-pro *(shuts down December 11, 2026)*
+### ⚠️ DEPRECATED — `gpt-5`/`gpt-5-mini`/`gpt-5-nano`/`gpt-5-pro`, `o3`, `o3-pro` *(shuts down December 11, 2026)*
 
 | Model ID | Migration |
 |---|---|
-| `gpt-5-2025-08-07` | → `gpt-5.6-sol` / `gpt-6-sol` |
-| `gpt-5-mini-2025-08-07` | → `gpt-5.6-terra` |
-| `gpt-5-nano-2025-08-07` | → `gpt-5.6-luna` / `gpt-6-luna` |
-| `gpt-5-pro-2025-10-06` | → `gpt-5.6-sol` (`reasoning.mode: pro`) |
-| `o3-2025-04-16` | → `gpt-5.6-sol` / `gpt-6-sol` |
-| `o3-pro-2025-06-10` | → `gpt-5.6-sol` (`reasoning.mode: pro`) |
+| `gpt-5`, `gpt-5-2025-08-07` | → `gpt-6.2-sol` |
+| `gpt-5-mini`, `gpt-5-mini-2025-08-07` | → `gpt-6.1-terra` |
+| `gpt-5-nano`, `gpt-5-nano-2025-08-07` | → `gpt-6-luna` |
+| `gpt-5-pro`, `gpt-5-pro-2025-10-06` | → `gpt-6.2-sol` (`reasoning.mode: pro`) |
+| `o3`, `o3-2025-04-16` | → `gpt-6.2-sol` |
+| `o3-pro`, `o3-pro-2025-06-10` | → `gpt-6.2-sol` (`reasoning.mode: pro`) |
 
-### ⚠️ DEPRECATED — October 23, 2026 wave
-
-| Model ID | Migration |
-|---|---|
-| `o4-mini` | → `gpt-5.6-terra` |
-| `gpt-4.1-nano` | → `gpt-5.6-luna` / `gpt-6-luna` |
-| `o1` | → `gpt-5.6-sol` / `gpt-6-sol` |
-| `o3-mini` | → `gpt-5.6-sol` / `gpt-6-sol` |
-| `o1-pro` | → `gpt-5.6-sol` (`reasoning.mode: pro`) |
-| `gpt-image-1` | → `gpt-image-2` |
-| `gpt-3.5-turbo-0125`, `gpt-4-0613`, `gpt-4-1106-preview`, `gpt-4-turbo`, `gpt-4o-2024-05-13` | → `gpt-5.6-sol`/`gpt-6-sol` or `gpt-5.6-terra` |
-
-### ⚠️ DEPRECATED — gpt-5.4-cyber *(shuts down October 1, 2026)* → `gpt-5.6-cyber`
-
-### 🆕 ⚠️ DEPRECATED — October 1, 2026 wave *(shuts down April 1, 2027 — 6 months' notice)*
+### 🆕 ⚠️ DEPRECATED — GPT-4o / GPT-4.1 family *(notice Oct 14, 2026 — shuts down January 14, 2027)*
 
 | Model ID | Migration |
 |---|---|
-| `gpt-5.3-codex` | → `gpt-6-sol` |
-| `gpt-5.1` | → `gpt-6-sol` |
+| `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` | → `gpt-6-luna` |
+| `gpt-4o-mini-2024-07-18` | → `gpt-6-luna` |
+| `gpt-4.1-2025-04-14` | → `gpt-6-luna` |
+| `gpt-4.1-mini-2025-04-14` | → `gpt-6-luna` |
+
+### 🆕 ⚠️ DEPRECATED — `gpt-5.5-cyber-preview` *(notice Nov 5, 2026 — shuts down February 1, 2027)*
+
+→ "the most capable cyber model available to you" (`gpt-6-cyber` for Daybreak members)
+
+### 🆕 ⚠️ DEPRECATED — `gpt-image-2` *(notice Nov 10, 2026 — shuts down February 10, 2027)*
+
+→ `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`
+
+### ⚠️ DEPRECATED — October 1, 2026 wave *(shuts down April 1, 2027)*
+
+| Model ID | Migration (updated this refresh) |
+|---|---|
+| `gpt-5.3-codex` | → `gpt-6.2-sol` *(was `gpt-6-sol`, now retired)* |
+| `gpt-5.1` | → `gpt-6.2-sol` *(was `gpt-6-sol`, now retired)* |
 | `gpt-5.4-nano` | → `gpt-6-luna` |
 
-### 🆕 ⚠️ DEPRECATED — Legacy text-to-speech *(shuts down January 6, 2027)*
+### ⚠️ DEPRECATED — Legacy text-to-speech *(shuts down January 6, 2027)*
 
-| Model ID | Migration |
-|---|---|
-| `tts-1` | → `gpt-realtime-2.1-mini` |
-| `tts-1-hd` | → `gpt-realtime-2.1-mini` |
-| `gpt-4o-mini-tts-2025-03-20` | → `gpt-realtime-2.1-mini` |
-| `gpt-4o-mini-tts-2025-12-15` | → `gpt-realtime-2.1-mini` |
+`tts-1`, `tts-1-hd`, `gpt-4o-mini-tts-2025-03-20`, `gpt-4o-mini-tts-2025-12-15` → `gpt-realtime-2.1-mini`
 
 ### ⚠️ DEPRECATED — Legacy audio/realtime/transcription *(shuts down January 20, 2027 / February 26, 2027)*
 
@@ -344,34 +383,40 @@ Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per
 | `gpt-audio`, `gpt-4o-audio`, `gpt-audio-mini`, `gpt-4o-mini-audio` | Jan 20, 2027 | `gpt-audio-1.5` |
 | `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-transcribe-diarize` | Feb 26, 2027 | `gpt-live-transcribe` or `gpt-transcribe` |
 
-### 🆕 ⚠️ PRODUCT-SURFACE RETIREMENT — GPT-5.5 leaves ChatGPT/Codex October 14, 2026 *(API unaffected)*
+### 🆕 ⚠️ DEPRECATED — `gpt-realtime-2`, `gpt-live-1` *(notice Dec 1, 2026 — shuts down June 1, 2027)*
 
-### 🔄 REPLACED — GPT-6 Sol *(Superseded by GPT-6.1 Sol, Sept 29, 2026 — removed from pricing/model catalog after 7 days)*
+→ `gpt-realtime-2.1` / `gpt-live-1.1`
 
-| Field | Value |
-|---|---|
-| **Pricing (while active)** | $2.00 / MTok input · $10.00 / MTok output · $0.20/MTok cached input |
-| **Migration** | → **`gpt-6.1-sol`** — identical headline price, cached input now $0.10/MTok (95% off vs. 90%) |
-
-### 🔄 REPLACED — GPT-5.6 Sol / GPT-5.6 Luna *(replaced by GPT-6.1 Sol / GPT-6 Luna — still active)*
+### 🔄 REPLACED — GPT-6 Astra / GPT-6.1 Sol *(superseded by GPT-6.2 Astra / Sol, Nov 17, 2026 — still active)*
 
 | Model | Migration |
 |---|---|
-| GPT-5.6 Sol | → GPT-6.1 Sol ($2/$10, 50% cheaper); promo pricing confirmed to run at least through Nov 21, 2026; retained for Daybreak Blue alias |
-| GPT-5.6 Luna | → GPT-6 Luna ($0.10/$0.50, 50% cheaper) |
+| GPT-6 Astra | → GPT-6.2 Astra — 20% cheaper tokens, deeper cache discount (0.05× vs 0.1×) |
+| GPT-6.1 Sol | → GPT-6.2 Sol — same headline price, successor model |
 
-### ⚠️ LEGACY — GPT-5.3 / Codex, GPT-5.2, GPT-5.1, GPT-4o, GPT-4o mini, GPT-4 Turbo/3.5 Turbo family
+### ⚠️ SUPERSEDED (unlisted) — GPT-5.6 Terra / Sol / Luna / Cyber
 
-| Model | Status | Migration |
-|---|---|---|
-| `gpt-5.3-codex` | ⚠️ DEPRECATED Oct 1, 2026 — shuts down **April 1, 2027** | → GPT-6.1 Sol / GPT-6 Sol |
-| `gpt-5.3` | LEGACY | → GPT-5.6 Terra or GPT-6.1 Sol |
-| `gpt-5.2` | LEGACY — retired from ChatGPT June 12, 2026 | → GPT-5.6 Terra or GPT-5.4 |
-| `gpt-5.1` (API model) | ⚠️ DEPRECATED Oct 1, 2026 — shuts down **April 1, 2027** | → GPT-6.1 Sol / GPT-6 Sol |
-| `gpt-5.4-nano` | ⚠️ DEPRECATED Oct 1, 2026 — shuts down **April 1, 2027** | → GPT-6 Luna |
-| `gpt-4o` | LEGACY — dated snapshot shuts down Oct 23, 2026 | → GPT-4.1 or GPT-6.1 Sol |
-| `gpt-4o-mini` | LEGACY | → GPT-6 Luna or GPT-4.1 nano *(also deprecated)* |
-| GPT-4 Turbo / GPT-3.5 Turbo family | Shuts down Oct 23, 2026 / Sept 28, 2026 | → GPT-6.1 Sol / GPT-6 Luna |
+See the dedicated section above under Active Models — no longer shown on OpenAI's pricing/model-catalog pages, but no formal shutdown date published either.
+
+### ⚠️ LEGACY — Earlier retirement waves (Oct 23, 2026 and before)
+
+| Model ID | Migration |
+|---|---|
+| `o4-mini`, `ft-o4-mini-2025-04-16` | → `gpt-6.1-terra` *(was `gpt-5.6-terra`)* |
+| `gpt-4.1-nano` | → `gpt-6-luna` |
+| `o1`, `o1-pro`, `o3-mini` | → `gpt-6.2-sol` |
+| `gpt-image-1` | → `gpt-image-2.5-sunburst`/`flare` |
+| `gpt-3.5-turbo` family, `gpt-4-0613`/`gpt-4-turbo` family | → `gpt-6.2-sol`/`gpt-6.1-terra` |
+| `gpt-5.2-chat-latest`, `gpt-5.3-chat-latest` | → `gpt-6.2-sol` |
+| `gpt-image-1-mini`, `gpt-image-1.5`, `chatgpt-image-latest` *(shut down Dec 1, 2026)* | → `gpt-image-2.6-sunburst`/`flare` |
+
+### ❌ SHUT DOWN — Agent Builder, Evals API, `/v1/prompts` *(November 30, 2026)*
+
+| Feature | Replacement |
+|---|---|
+| Agent Builder | Agents SDK or ChatGPT Workspace Agents |
+| Evals API, dashboard, Datasets, prompt optimizer/graders | Promptfoo; Fine-tuning |
+| `/v1/prompts` and reusable prompt objects | Move prompts into code |
 
 ---
 
@@ -379,22 +424,18 @@ Image $4.00 in / $1.00 cached / $15.00 out · Text $2.50 in / $0.625 cached (per
 
 | Feature | Savings |
 |---|---|
-| **🆕 GPT-6.1 Sol replaces GPT-6 Sol at the same headline price** | $2/$10 unchanged; cached input drops to $0.10/MTok (95% off, was 90%) — released just 7 days after GPT-6 Sol |
-| **🆕 Ultrafast tier now priced for GPT-6 Astra** | 6× standard price ($60/$300 short ctx) for up to 6× API / 8× Codex speed; GPT-6.1 Sol Ultrafast "coming soon" |
-| **GPT-6 Luna is 50% cheaper than GPT-5.6 Luna** | $0.20→$0.10 in / $1.20→$0.50 out |
-| **GPT-6 caching now hits more often by default** | 30-minute reuse window, `configuration_update` lets you change reasoning effort or tools mid-conversation without losing cache |
-| **GPT-6 Astra is still the premium ceiling** | $10/$50 short ctx — unchanged |
-| **GPT-5.6 Terra confirmed unchanged** | $2.00/$12.00, still "Default" on the model catalog — no GPT-6 equivalent yet; official migration target for `o4-mini` |
-| **GPT-5.6 Sol promotional pricing extended** | Confirmed by OpenAI's pricing page to run at least through **November 21, 2026** |
-| **⚠️ Sora-2 / Sora-2-Pro / Videos API SHUT DOWN Sept 24, 2026 (passed)** | No replacement listed — any workload still calling these model IDs is now broken |
-| ⚠️ **`GPT-6 Cyber` did NOT appear at DevDay (Sept 29)** | Despite pre-event reporting, OpenAI's official DevDay recap has no mention of it — remains discovery-only, unpriced |
-| 🆕 **New deprecation wave (Oct 1, 2026)**: `gpt-5.3-codex`, `gpt-5.1`, `gpt-5.4-nano` shut down **Apr 1, 2027**; legacy TTS (`tts-1`, `tts-1-hd`, old `gpt-4o-mini-tts` snapshots) shut down **Jan 6, 2027** | Migrate to GPT-6.1 Sol / GPT-6 Luna / `gpt-realtime-2.1-mini` respectively |
-| **⚠️ o3/o3-pro/GPT-5 snapshots shut down Dec 11, 2026; o1/o3-mini/o1-pro/o4-mini/gpt-4.1-nano/gpt-image-1 shut down Oct 23, 2026** | Migrate well ahead of both waves |
-| **GPT-5.5 leaves ChatGPT/Codex Oct 14, 2026 — API unaffected** | Only ChatGPT-authenticated sessions affected |
-| **🆕 GPT-Rosalind Research billing now live (Oct 5, 2026)** | $5/$25 per MTok, trusted-access only |
-| **Fine-tuning platform winding down** | New jobs blocked entirely from Jan 6, 2027 |
-| **Regional processing** | +10% uplift for GPT-6/5.6/5.5/5.4 family data-residency endpoints |
+| **🆕 GPT-6.2 Astra replaces GPT-6 Astra** | $8/$40 per MTok (20% cheaper) with a deeper 0.05× cache-read multiplier ($0.40/MTok, vs. 0.1×/$1.00 before) |
+| **🆕 GPT-6.1 Terra — new 50%-cheaper flagship-tier model** | $1.00/$5.00 per MTok vs. GPT-5.6 Terra's $2.00/$12.00; scores on par with GPT-6 Astra at ~⅒ the price per token (medium effort, per OpenAI) |
+| **GPT-6.2 Sol is a like-for-like replacement for GPT-6.1 Sol** | Same $2/$10 price, same $0.10/MTok cached rate |
+| **Batch API** | 50% off input + output on all current models |
+| **⚠️ GPT-4o / GPT-4o mini / GPT-4.1 / GPT-4.1 mini now deprecated** | Shut down Jan 14, 2027 — migrate to `gpt-6-luna` |
+| **⚠️ `gpt-5`/`o3`/`o3-pro` family shuts down Dec 11, 2026 (8 days away)** | Migrate to `gpt-6.2-sol`/`gpt-6.1-terra`/`gpt-6-luna` immediately |
+| **⚠️ GPT-5.6 Terra/Sol/Luna/Cyber removed from pricing & model pages** | No formal deprecation notice yet — treat as superseded; migrate to GPT-6.1 Terra / GPT-6.2 Sol / GPT-6 Luna / GPT-6 Cyber |
+| **⚠️ GPT-Image-2 deprecated** | Shuts down Feb 10, 2027 — migrate to GPT-Image-2.6 Sunburst/Flare (same price as 2.5) |
+| **Fine-tuning cutoff moved up** | No new self-serve jobs after **Dec 15, 2026** (was Jan 6, 2027) |
+| **Regional processing** | +10% uplift for GPT-6.x-family data-residency and FedRAMP endpoints released on/after March 5, 2026 |
+| **Background mode discounts** | 30% off (2h window) / 40% off (8h window) on eligible GPT-6.2 Astra/Sol, GPT-6.1 Terra, and GPT-6 Luna requests — an alternative to the winding-down Flex tier |
 
 ---
 
-*Sources last verified: October 12, 2026 against `developers.openai.com/api/docs/pricing`, `.../api/docs/models`, `.../api/docs/deprecations`, and `openai.com/news/`. **This refresh:** no pricing or lineup changes found since October 7 — GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna, GPT-5.6 Terra/Sol/Luna/Cyber, and GPT-Rosalind Research pricing all re-confirmed unchanged. New: `gpt-rosalind-discovery` found on the official pricing page, a second trusted-access-only GPT-Rosalind life-sciences model at the same $5/$25 (cached $0.50) rate as `gpt-rosalind-research`. Noted a non-pricing ChatGPT feature rollout — GPT-6 "Intelligent UI" reached ChatGPT Chat Oct 7–8, 2026, with no new API or subscription rate. Re-confirmed `GPT-6 Cyber` remains unannounced by OpenAI — no official pricing, model ID, or launch date published. The October 1, 2026 deprecation wave (`gpt-5.3-codex`/`gpt-5.1`/`gpt-5.4-nano`, legacy TTS) remains unchanged.*
+*Sources last verified: December 3, 2026 against `developers.openai.com/api/docs/pricing`, `.../api/docs/models`, `.../api/docs/deprecations`, and `.../api/docs/guides/latest-model`. **This refresh:** Added GPT-6.2 Astra and GPT-6.2 Sol (new flagship pair, launched Nov 17, 2026) and GPT-6.1 Terra (new 50%-cheaper flagship-tier model), both replacing GPT-6 Astra/GPT-6.1 Sol and GPT-5.6 Terra respectively. Confirmed GPT-6 Cyber has now officially launched (supersedes GPT-5.6 Cyber) and GPT-Rosalind has relaunched as GPT-6 Rosalind at $10/$50 (up from $5/$25). Added GPT-Image-2.6 Sunburst/Flare and the resulting GPT-Image-2 deprecation. Added newly-published deprecations: GPT-4o/GPT-4o mini/GPT-4.1/GPT-4.1 mini (shut down Jan 14, 2027), `gpt-5.5-cyber-preview` (Feb 1, 2027), `gpt-realtime-2`/`gpt-live-1` (Jun 1, 2027), and the fine-tuning cutoff moving up to Dec 15, 2026. Updated migration targets for the Oct 1, 2026 and Dec 11, 2026 deprecation waves from `gpt-6-sol` (now itself retired) to `gpt-6.2-sol`. Noted that GPT-5.6 Terra/Sol/Luna/Cyber, GPT-5.5, GPT-5.5 Pro, GPT-5.4 family, and GPT-Rosalind Research/Discovery no longer appear on OpenAI's redesigned pricing/model-catalog pages; last-confirmed prices retained where no formal deprecation has been published.*
