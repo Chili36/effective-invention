@@ -1,8 +1,8 @@
 # 🟠 Anthropic — Claude Model Cards
 
-> **Last updated:** 2026-10-12
-> **Source:** https://www.anthropic.com/pricing · https://claude.com/pricing · https://platform.claude.com/docs/en/about-claude/models/overview · https://platform.claude.com/docs/en/about-claude/pricing · https://platform.claude.com/docs/en/models/haiku-5-5/overview · https://www.anthropic.com/claude-haiku-5-5 · https://www.anthropic.com/news/claude-sonnet-5-5 · https://www.anthropic.com/claude-opus-5-5 · https://www.anthropic.com/claude-fable-and-mythos-5-1 · https://www.anthropic.com/news · https://endoflife.date/claude
-> **Scraped / verified:** 2026-10-12 — ✅ Re-fetched `platform.claude.com/docs/en/about-claude/pricing` directly. 🆕 **Pricing correction: Claude Sonnet 5.5 cache-read (cache hit) price cut from $0.20/MTok to $0.10/MTok** — the official pricing table now lists Sonnet 5.5 at the same **0.05× cache-read multiplier** as Opus 5.5, not the standard 0.1× multiplier this tracker previously recorded. All other Sonnet 5.5 prices (input $2/output $10, cache writes, batch) are unchanged. ✅ **Re-confirmed unchanged:** Claude Haiku 5.5 ($0.10/$0.50 ≤100K tokens), Opus 5.5 ($4/$20), Fable 5.1/Mythos 5.1 ($10/$50), Opus 5 ($5/$25), Sonnet 5 ($2/$10), Haiku 4.5 ($1/$5), and all legacy model prices against the official pricing table. ℹ️ Anthropic posted several non-pricing announcements Oct 6–8, 2026 (Cyber Verification Program expansion, a 2026 Usage Policy update, the Genesis Mission science commitment, and the new Anthropic Cyber Mission) — none affect API pricing or the model lineup.
+> **Last updated:** 2026-12-03
+> **Source:** https://platform.claude.com/docs/en/about-claude/pricing · https://platform.claude.com/docs/en/models/overview · https://platform.claude.com/docs/en/models/fable-5-2/overview · https://platform.claude.com/docs/en/about-claude/model-deprecations · https://www.anthropic.com/claude-fable-and-mythos-5-2 · https://www.anthropic.com/news · https://claude.com/pricing
+> **Scraped / verified:** 2026-12-03 — ✅ Re-fetched `platform.claude.com/docs/en/about-claude/pricing`, `/docs/en/models/overview`, and `/docs/en/about-claude/model-deprecations` directly. 🆕 **Claude Fable 5.2 and Claude Mythos 5.2 launched November 9, 2026** — the new flagship pair for "demanding reasoning and long-horizon agentic work," replacing Fable 5.1/Mythos 5.1. Priced at **$8.00 input / $40.00 output per MTok** (20% cheaper than Fable 5.1's $10/$50), with cache write (5m) $10/MTok, cache write (1h) $16/MTok, and cache read $0.20/MTok (same 0.025× multiplier as Fable 5.1, just a lower base price). Fable 5.1 and Mythos 5.1 remain ✅ active (🔄 now replaced). 🆕 **Claude Opus 4.5 deprecated November 23, 2026** — tentative retirement **January 22, 2027**, migrate to Opus 5.5. ✅ **Claude Sonnet 4.5 is now RETIRED** — its November 30, 2026 retirement date (announced Sept 30) has passed; API calls to `claude-sonnet-4-5-20250929` now return errors on Anthropic-operated platforms (still deprecated-but-available on Amazon Bedrock `bedrock-runtime`). ✅ **Re-confirmed unchanged:** Opus 5.5 ($4/$20), Sonnet 5.5 ($2/$10, $0.10/MTok cache read), Haiku 5.5 ($0.10/$0.50 ≤100K tokens), Opus 5 ($5/$25), Sonnet 5 ($2/$10), Haiku 4.5 ($1/$5), and all other legacy model prices against the official pricing and deprecations pages. ℹ️ Anthropic's other news since the Oct 12 refresh (Oct 18 Public Benefit Fund, Oct 26 S-1 IPO filing, Nov 20 IPO close at $83/share, Dec 2 post-quantum cryptography statement) are corporate/non-pricing items with no effect on the model lineup.
 
 All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% discount** on all models. Prompt caching gives up to **90% off** on repeated input context (up to **99% off** on Claude Haiku 5.5 cache reads for prompts ≤100K tokens, **97.5% off** on Fable 5.1 / Mythos 5.1 cache reads, and **95% off** on Opus 5.5 and Sonnet 5.5 cache reads — see below).
 
@@ -66,8 +66,6 @@ All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% d
 | **Safety** | Fable-5.1-class safeguards on cybersecurity/biology; most cybersecurity tasks transparently fall back to Claude Opus 4.8; advanced biology work requires the Life Sciences Verification Program; first Opus model with "preserved thinking" anti-distillation protection |
 | **Notable** | Beats GPT-6 Astra on FrontierCode at ~20% of the cost per task; matches GPT-6 Astra on Terminal-Bench 4.0 (66.4%) at ~40% of the cost; ~85% fewer containment-boundary-circumvention attempts than Opus 5/Mythos 5.1 on Anthropic's alignment eval; output >30% faster than Opus 5 |
 
-> 🔜 **Claude Haiku 5.5** is confirmed to be following "in the coming weeks," rounding out the Claude 5.5 family. **Still not released as of October 5, 2026 — no model ID, pricing, context window, or benchmark published.** Claude Haiku 4.5's own retirement floor ("not sooner than October 15, 2026") is now about 10 days away with no successor yet announced.
-
 ---
 
 ### 🆕 Claude Sonnet 5.5 *(Released September 28, 2026 — The Best Combination of Speed and Intelligence)*
@@ -98,46 +96,82 @@ All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% d
 
 ---
 
-### 🆕 Claude Fable 5.1 *(Released September 1, 2026 — Most Advanced Model for Coding & Knowledge Work)*
+### 🆕 Claude Fable 5.2 *(Released November 9, 2026 — Most Advanced Model for Coding, Finance & the Sciences)*
 
-> Fable 5.1 and Mythos 5.1 are the same underlying model, differing only in safeguard configuration. Anthropic recommends Fable 5.1 specifically for "demanding reasoning and long-horizon agentic work," reserving Opus 5.5 as the default for most other workloads.
+> Fable 5.2 and Mythos 5.2 are the same underlying model, differing only in safeguard configuration. Anthropic calls them its most capable models for daunting technical work, setting a new bar in coding, finance, and the sciences. Fable 5.2 replaces Fable 5.1 as the model recommended for "demanding reasoning and long-horizon agentic work," while Opus 5.5 remains the default for most other workloads.
+
+| Field | Value |
+|---|---|
+| **Provider** | Anthropic |
+| **Model ID** | `claude-fable-5-2` |
+| **Released** | November 9, 2026 |
+| **Status** | ✅ Active (latest) — **Recommended for demanding reasoning & long-horizon agentic work; replaces Fable 5.1** |
+| **Input price** | $8.00 / MTok *(20% cheaper than Fable 5.1's $10.00)* |
+| **Output price** | $40.00 / MTok *(20% cheaper than Fable 5.1's $50.00)* |
+| **Cache write (5 min)** | $10.00 / MTok |
+| **Cache write (1 hr)** | $16.00 / MTok |
+| **Cache read (cache hit)** | 📉 **$0.20 / MTok** *(0.025× multiplier — same multiplier as Fable 5.1, lower absolute price; cheapest cache-read rate of any Anthropic model)* |
+| **Batch input** | $4.00 / MTok *(50% off)* |
+| **Batch output** | $20.00 / MTok *(50% off)* |
+| **Fast Mode** | $16.00 input / $80.00 output per MTok |
+| **Context window** | 1,000,000 tokens (standard pricing — no long-context surcharge) |
+| **Max output** | 128,000 tokens |
+| **Thinking mode** | Adaptive only — always on, cannot be disabled; default effort `high` |
+| **Reliable knowledge cutoff** | June 2026 |
+| **Availability** | Claude API (`claude-fable-5-2`) · Amazon Bedrock (`bedrock-runtime`) · Claude Models on Google Cloud (Google managed) · Microsoft Foundry · Claude Platform on AWS · Claude Models on Google Cloud (Anthropic managed) |
+| **Data retention** | Requires 30-day data retention; not available under legacy Zero Data Retention unless expressly authorized |
+| **Notable** | Forced tool use (`tool_choice` types `any`/`tool`) returns a 400 error — `auto`/`none` only. Retirement floor: not sooner than November 9, 2027. |
+
+---
+
+### 🔒 Claude Mythos 5.2 *(Trusted Access — Released November 9, 2026)*
+
+| Field | Value |
+|---|---|
+| **Provider** | Anthropic |
+| **Model ID** | `claude-mythos-5-2` |
+| **Released** | November 9, 2026 |
+| **Status** | 🔒 Trusted access only — replaces Mythos 5.1 |
+| **Pricing** | $8.00 / MTok input · $40.00 / MTok output (identical to Fable 5.2, including the $0.20/MTok cache-read rate) |
+| **Context window** | 1,000,000 tokens · Max output: 128,000 tokens |
+| **Access** | Cyber Verification Program (CVP) and Life Sciences Verification Program (LSVP) — apply via the program covering your use case, or contact your account team |
+| **Notable** | Shares Fable 5.2's specs and pricing exactly; retirement floor not sooner than November 9, 2027 |
+
+---
+
+### Claude Fable 5.1 *(🔄 Replaced by Fable 5.2 — still active)*
 
 | Field | Value |
 |---|---|
 | **Provider** | Anthropic |
 | **Model ID** | `claude-fable-5-1` |
 | **Released** | September 1, 2026 |
-| **Status** | ✅ Active — **Recommended for demanding reasoning & long-horizon agentic work** |
+| **Status** | ✅ Active — 🔄 Replaced by Fable 5.2 as the recommended reasoning/agentic model (November 9, 2026); not sooner than September 1, 2027 retirement floor |
 | **Input price** | $10.00 / MTok |
 | **Output price** | $50.00 / MTok |
 | **Cache write (5 min)** | $12.50 / MTok |
 | **Cache write (1 hr)** | $20.00 / MTok |
-| **Cache read (cache hit)** | 📉 **$0.25 / MTok** *(0.025× multiplier — cheapest cache-read rate of any Anthropic model)* |
+| **Cache read (cache hit)** | $0.25 / MTok *(0.025× multiplier)* |
 | **Batch input** | $5.00 / MTok *(50% off)* |
 | **Batch output** | $25.00 / MTok *(50% off)* |
 | **US-only inference** | 1.1× pricing |
-| **Context window** | 1,000,000 tokens (standard pricing — no long-context surcharge) |
+| **Context window** | 1,000,000 tokens |
 | **Max output** | 128,000 tokens |
-| **Thinking mode** | Adaptive only — always on; defaults to High effort in Claude Code, Medium in Claude Cowork/Claude.ai |
-| **Tokenizer** | Newer tokenizer — ~30% more tokens for the same text vs. Sonnet 4.6-and-earlier |
 | **Availability** | Claude API (`claude-fable-5-1`) · Claude.ai · Claude Code · Claude Cowork · Amazon Web Services · Google Cloud · Microsoft Azure |
-| **Data retention** | Enterprise Frontier Safeguards (EFS) rolling out from fall 2026; eligible customers can use Fable 5.1 with zero data retention today |
-| **Notable** | Estimated ~25% cheaper for typical workloads and up to ~45% cheaper for highly agentic workloads vs. Fable 5, purely from the cache-read price cut |
 
 ---
 
-### 🔒 Claude Mythos 5.1 *(Trusted Access — Released September 1, 2026)*
+### 🔒 Claude Mythos 5.1 *(🔄 Replaced by Mythos 5.2 — still active for approved orgs)*
 
 | Field | Value |
 |---|---|
 | **Provider** | Anthropic |
 | **Model ID** | `claude-mythos-5-1` |
 | **Released** | September 1, 2026 |
-| **Status** | 🔒 Trusted access only — replaces Mythos 5 |
-| **Pricing** | $10.00 / MTok input · $50.00 / MTok output (identical to Fable 5.1, including the $0.25/MTok cache-read rate) |
+| **Status** | 🔒 Trusted access — 🔄 Replaced by Mythos 5.2; not sooner than September 1, 2027 retirement floor |
+| **Pricing** | $10.00 / MTok input · $50.00 / MTok output (cache read $0.25/MTok) |
 | **Context window** | 1,000,000 tokens · Max output: 128,000 tokens |
 | **Access** | Cyber Verification Program (CVP) and Life Sciences Verification Program (LSVP) |
-| **Notable** | Now also powers Claude Security. Opus 5.5 is now "comparable to Mythos 5.1" in biology and cybersecurity per Anthropic, narrowing Mythos 5.1's unique-capability advantage |
 
 ---
 
@@ -324,10 +358,12 @@ All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% d
 
 | Model | Extended Thinking | Adaptive Thinking | Notes |
 |---|---|---|---|
+| Claude Fable 5.2 | ❌ No | ✅ Yes (always on — cannot be disabled) | New flagship for reasoning/agentic work; replaces Fable 5.1. Forced tool choice unsupported (400 error). |
+| Claude Mythos 5.2 | ❌ No | ✅ Yes (always on) | 🔒 Trusted access only (CVP / LSVP). |
 | Claude Opus 5.5 | ❌ No | ✅ Yes (always on — cannot be disabled) | New leading model; replaces Opus 5. |
 | Claude Sonnet 5.5 | ❌ No | ✅ Yes (on by default) | Replaces Sonnet 5; same price, 30%+ faster. |
-| Claude Fable 5.1 | ❌ No | ✅ Yes (always on) | Defaults: High effort (Claude Code), Medium (Cowork/Claude.ai). |
-| Claude Mythos 5.1 | ❌ No | ✅ Yes (always on) | 🔒 Trusted access only (CVP / LSVP). |
+| Claude Fable 5.1 | ❌ No | ✅ Yes (always on) | 🔄 Replaced by Fable 5.2; still active. |
+| Claude Mythos 5.1 | ❌ No | ✅ Yes (always on) | 🔒 Trusted access only; 🔄 replaced by Mythos 5.2. |
 | Claude Opus 5 | ❌ No | ✅ Yes | 🔄 Replaced by Opus 5.5; still active. |
 | Claude Opus 4.8 | ❌ No | ✅ Yes | Fast Mode at 2× pricing. |
 | Claude Sonnet 5 | ❌ No | ✅ Yes | 🔄 Replaced by Sonnet 5.5; $2/$10 pricing unchanged. |
@@ -407,6 +443,13 @@ All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% d
 | **Pricing** | $1.00 / MTok input · $5.00 / MTok output · $0.10/MTok cache read |
 | **Migration** | → **Claude Haiku 5.5** — tiered $0.10/$0.50 (≤100K tokens), 5× larger context (1M vs 200K), cheaper absolute cache-read rate ($0.01/MTok) |
 
+### 🆕 🔄 REPLACED — Claude Fable 5.1 / Claude Mythos 5.1 *(Superseded by Fable 5.2 / Mythos 5.2, Nov 9, 2026 — still active)*
+
+| Field | Value |
+|---|---|
+| **Pricing** | $10.00 / MTok input · $50.00 / MTok output · $0.25/MTok cache read |
+| **Migration** | → **Claude Fable 5.2** / **Claude Mythos 5.2** — 20% cheaper tokens ($8/$40), same 0.025× cache-read multiplier at a lower absolute price ($0.20/MTok) |
+
 ### ⚠️ LEGACY — Claude Fable 5 *(Superseded by Fable 5.1)*
 
 | Field | Value |
@@ -444,24 +487,25 @@ All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% d
 | **Input/Output price** | $5.00 / $25.00 per MTok |
 | **Migration** | → **Claude Opus 5.5**, **Opus 5**, or **Opus 4.8** |
 
-### ⚠️ DEPRECATED — Claude Sonnet 4.5 *(Retires November 30, 2026 on the Claude API)*
+### ⚠️ RETIRED — Claude Sonnet 4.5 *(Retired November 30, 2026 on Anthropic-operated platforms ❌)*
 
 | Field | Value |
 |---|---|
 | **Model ID** | `claude-sonnet-4-5-20250929` |
-| **Status** | ⚠️ Deprecated September 30, 2026 — tentative retirement **November 30, 2026** on the Claude API (Bedrock/Google Cloud set their own schedules) |
-| **1M context beta** | RETIRED April 30, 2026; max context now 200K |
-| **Input/Output price** | $3.00 / $15.00 per MTok |
+| **Status** | ⚠️ Deprecated September 30, 2026 → **Retired November 30, 2026** on the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. Still deprecated-but-available on **Amazon Bedrock (`bedrock-runtime`)**, which sets its own schedule. |
+| **1M context beta** | RETIRED April 30, 2026; max context was 200K at time of retirement |
+| **Input/Output price (when active)** | $3.00 / $15.00 per MTok |
 | **Migration** | → **Claude Sonnet 5.5** (`claude-sonnet-5-5`), Anthropic's recommended replacement |
 
-### ⚠️ LEGACY — Claude Opus 4.5
+### ⚠️ DEPRECATED — Claude Opus 4.5 *(Deprecated November 23, 2026 — retires January 22, 2027)*
 
 | Field | Value |
 |---|---|
-| **Model ID** | `claude-opus-4-5` |
+| **Model ID** | `claude-opus-4-5-20251101` (alias `claude-opus-4-5`) |
+| **Status** | ⚠️ Deprecated November 23, 2026 — tentative retirement **January 22, 2027** on Anthropic-operated platforms |
 | **Input/Output price** | $5.00 / $25.00 per MTok |
 | **Context window** | 200,000 tokens |
-| **Migration** | → **Claude Opus 5.5**, **Opus 5**, or **Opus 4.8** |
+| **Migration** | → **Claude Opus 5.5** (recommended) |
 
 ### ⚠️ LEGACY — Claude Opus 4.1 *(retired, except Bedrock/Google Cloud — RETIRED Aug 5, 2026)*
 
@@ -524,17 +568,19 @@ All prices are **USD per million tokens (MTok)**. Batch API gives a flat **50% d
 
 | Feature | Savings |
 |---|---|
-| **🆕 Opus 5.5 is now the default recommendation** | $4/$20 per MTok, 20% cheaper than Opus 5, with a 60% cheaper cache-read rate ($0.20 vs $0.50/MTok) |
-| **🆕 Sonnet 5.5 replaces Sonnet 5 at the same price** | $2/$10 per MTok, 30%+ faster, Terminal-Bench 4.0 70.6% vs Sonnet 5's 10.3% |
-| **🆕 Haiku 5.5 replaces Haiku 4.5 — tiered pricing, 5× context** | $0.10/$0.50 per MTok for prompts ≤100K tokens ($0.50/$2.50 beyond); 1M-token context (vs. 200K); cheapest absolute cache-read rate of any Claude model ($0.01/MTok) |
+| **🆕 Fable 5.2 / Mythos 5.2 replace Fable 5.1 / Mythos 5.1** | $8/$40 per MTok, 20% cheaper than Fable 5.1's $10/$50, with the same cheapest-in-lineup 0.025× cache-read multiplier ($0.20/MTok) |
+| **Opus 5.5 is the default recommendation** | $4/$20 per MTok, 20% cheaper than Opus 5, with a 60% cheaper cache-read rate ($0.20 vs $0.50/MTok) |
+| **Sonnet 5.5 replaces Sonnet 5 at the same price** | $2/$10 per MTok, 30%+ faster, Terminal-Bench 4.0 70.6% vs Sonnet 5's 10.3% |
+| **Haiku 5.5 replaces Haiku 4.5 — tiered pricing, 5× context** | $0.10/$0.50 per MTok for prompts ≤100K tokens ($0.50/$2.50 beyond); 1M-token context (vs. 200K); cheapest absolute cache-read rate of any Claude model ($0.01/MTok) |
 | **Batch API** | 50% off input + output (all models, 24 hr turnaround) |
-| **Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 cache-read discounts** | Fable 5.1: $0.25/MTok (0.025×); Opus 5.5 & Sonnet 5.5: $0.20/MTok & $0.10/MTok respectively (0.05×); Haiku 5.5: $0.01/MTok (≤100K, 0.1×) — all cheaper in absolute terms than the standard rate; Sonnet 5.5 dropped from the standard 0.1× rate to 0.05× this refresh (was $0.20/MTok, now $0.10/MTok) |
-| **⚠️ Sonnet 4.5 deprecated** | Retires November 30, 2026 on the Claude API — migrate to Sonnet 5.5 |
-| **US-only inference (data residency)** | 1.1× pricing on Opus 4.6+, Sonnet 4.6+, Sonnet 5, Sonnet 5.5, Opus 5, Opus 5.5, Haiku 5.5, and Fable 5.1/Mythos 5.1 |
+| **Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 cache-read discounts** | Fable 5.2 & Mythos 5.2: $0.20/MTok (0.025×); Opus 5.5 & Sonnet 5.5: $0.20/MTok & $0.10/MTok respectively (0.05×); Haiku 5.5: $0.01/MTok (≤100K, 0.1×) — all cheaper in absolute terms than the standard rate |
+| **⚠️ Sonnet 4.5 RETIRED** | Retired November 30, 2026 on Anthropic-operated platforms — migrate to Sonnet 5.5 |
+| **⚠️ Opus 4.5 deprecated** | Deprecated November 23, 2026 — tentative retirement January 22, 2027; migrate to Opus 5.5 |
+| **US-only inference (data residency)** | 1.1× pricing on Opus 4.6+, Sonnet 4.6+, Sonnet 5, Sonnet 5.5, Opus 5, Opus 5.5, Haiku 5.5, and Fable/Mythos 5.1/5.2 |
 | **⚠️ Sonnet 4 + Opus 4 RETIRED** | Retired June 15, 2026 ❌ on Claude API |
 | **⚠️ Opus 4.1 RETIRED** | Retired August 5, 2026 on the Claude API (still on Bedrock/Google Cloud) |
 | **Claude Managed Agents** | $0.08/session-hour runtime + standard token rates |
 
 ---
 
-*Sources last verified: October 12, 2026 against `platform.claude.com/docs/en/about-claude/pricing`, `platform.claude.com/docs/en/models/overview`, `claude.com/pricing`, and `anthropic.com/news`. **This refresh:** Corrected Claude Sonnet 5.5's cache-read (cache hit) price from $0.20/MTok to $0.10/MTok — the official pricing table now gives Sonnet 5.5 the same 0.05× cache-read multiplier as Opus 5.5, not the standard 0.1× multiplier previously recorded. All other Sonnet 5.5 prices, and every other active and legacy model's pricing, re-confirmed unchanged against the official pricing table. Anthropic's Oct 6–8, 2026 announcements (Cyber Verification Program expansion, 2026 Usage Policy update, Genesis Mission commitment, Anthropic Cyber Mission) are non-pricing and do not affect the model lineup.*
+*Sources last verified: December 3, 2026 against `platform.claude.com/docs/en/about-claude/pricing`, `platform.claude.com/docs/en/models/overview`, `platform.claude.com/docs/en/about-claude/model-deprecations`, and `anthropic.com/news`. **This refresh:** Added Claude Fable 5.2 and Claude Mythos 5.2 (launched Nov 9, 2026, $8/$40 per MTok), which replace Fable 5.1/Mythos 5.1 as the recommended reasoning/agentic model (both remain active, now marked 🔄 replaced). Moved Claude Sonnet 4.5 from deprecated to ⚠️ RETIRED (its Nov 30, 2026 retirement date has passed on Anthropic-operated platforms). Added Claude Opus 4.5's new deprecation notice (deprecated Nov 23, 2026, retires Jan 22, 2027). All other active and legacy model pricing re-confirmed unchanged against the official pricing and deprecations pages. Anthropic's other Oct–Dec 2026 news (Public Benefit Fund, S-1 IPO filing, IPO close, post-quantum cryptography statement) is non-pricing and does not affect the model lineup.*
