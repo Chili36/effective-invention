@@ -2,9 +2,10 @@
 
 Up-to-date pricing and specifications for large language models from **Anthropic**, **OpenAI**, **Google Gemini**, **Mistral AI**, and top **OpenRouter picks**.
 
-> **Last updated:** 2026-12-03 (refresh #41)
+> **Last updated:** 2026-12-07 (refresh #42)
 > **Sources:** Official provider pricing pages — scraped/verified on date above.
-> ✅ **Refresh #41:** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages (first refresh since Oct 12). 🆕 **Anthropic:** Claude Fable 5.2 / Mythos 5.2 launched (Nov 9) at $8/$40, replacing Fable 5.1/Mythos 5.1; Claude Sonnet 4.5 is now RETIRED (Nov 30 date passed); Claude Opus 4.5 newly deprecated (retires Jan 22, 2027). 🆕 **OpenAI:** GPT-6.2 Astra/Sol launched (Nov 17) plus GPT-6.1 Terra, replacing GPT-6 Astra/6.1 Sol/5.6 Terra; GPT-6 Cyber and GPT-6 Rosalind are now live; GPT-4o/4o mini/4.1/4.1 mini newly deprecated (shut down Jan 14, 2027); `gpt-5`/`o3`/`o3-pro` family shuts down Dec 11, 2026 (8 days away). 🆕 **Mistral:** Large 4 is now GA ($0.70/$2.10); Large 3 and Medium 3.5 newly deprecated → Large 4; Codestral newly deprecated with no replacement listed; GLM-5.4 and DeepSeek V4.1 Flash added to the platform.
+> ✅ **Refresh #42:** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages. **No pricing or lineup changes** for Anthropic or Mistral since refresh #41 (Dec 3) — every active/legacy price and deprecation date matches exactly. 🆕 **OpenAI:** one newly-published feature-level deprecation — GPT-5.2, GPT-5.4, and GPT-5.4 mini running **EU data residency with `service_tier: fast`/`priority`** are deprecated (notice Nov 18, 2026), shutting down **January 11, 2027**; this is a narrow endpoint-configuration change, not a model-wide shutdown, and doesn't affect global pricing. All other OpenAI pricing (GPT-6.2 Astra/Sol, GPT-6.1 Terra, GPT-6 Luna/Cyber/Rosalind, Images 2.6, Realtime 2.1) is unchanged.
+> ✅ **Refresh #41 (2026-12-03):** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages (first refresh since Oct 12). 🆕 **Anthropic:** Claude Fable 5.2 / Mythos 5.2 launched (Nov 9) at $8/$40, replacing Fable 5.1/Mythos 5.1; Claude Sonnet 4.5 is now RETIRED (Nov 30 date passed); Claude Opus 4.5 newly deprecated (retires Jan 22, 2027). 🆕 **OpenAI:** GPT-6.2 Astra/Sol launched (Nov 17) plus GPT-6.1 Terra, replacing GPT-6 Astra/6.1 Sol/5.6 Terra; GPT-6 Cyber and GPT-6 Rosalind are now live; GPT-4o/4o mini/4.1/4.1 mini newly deprecated (shut down Jan 14, 2027); `gpt-5`/`o3`/`o3-pro` family shuts down Dec 11, 2026 (8 days away). 🆕 **Mistral:** Large 4 is now GA ($0.70/$2.10); Large 3 and Medium 3.5 newly deprecated → Large 4; Codestral newly deprecated with no replacement listed; GLM-5.4 and DeepSeek V4.1 Flash added to the platform.
 
 ---
 
@@ -297,6 +298,7 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 
 | Date | Provider | Model | Change |
 |---|---|---|---|
+| 2026-12-07 | OpenAI | **GPT-5.2, GPT-5.4, GPT-5.4 mini (EU residency + Fast/Priority)** | ⚠️ **NEWLY DEPRECATED** (notice Nov 18, 2026) — feature-level deprecation shutting down January 11, 2027; affects only EU data-residency endpoints on `service_tier: fast`/`priority`, migrate to the same models on EU residency + Standard tier, or to GPT-6.2. Global pricing unaffected. Anthropic and Mistral unchanged this refresh. |
 | 2026-12-03 | Anthropic | **Claude Fable 5.2, Claude Mythos 5.2** | 🆕 **LAUNCHED** (Nov 9, 2026) — new flagship pair, $8.00/$40.00 per MTok (20% cheaper than Fable 5.1/Mythos 5.1's $10/$50), same 0.025× cache-read multiplier at $0.20/MTok. Fable 5.1/Mythos 5.1 now 🔄 REPLACED (still active). |
 | 2026-12-03 | Anthropic | **Claude Sonnet 4.5** | ⚠️ **RETIRED** — its Nov 30, 2026 retirement date has passed on Anthropic-operated platforms (still available, deprecated, on Amazon Bedrock `bedrock-runtime`). |
 | 2026-12-03 | Anthropic | **Claude Opus 4.5** | ⚠️ **NEWLY DEPRECATED** (notice Nov 23, 2026) — tentative retirement January 22, 2027. |
