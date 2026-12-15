@@ -2,9 +2,10 @@
 
 Up-to-date pricing and specifications for large language models from **Anthropic**, **OpenAI**, **Google Gemini**, **Mistral AI**, and top **OpenRouter picks**.
 
-> **Last updated:** 2026-12-07 (refresh #42)
+> **Last updated:** 2026-12-15 (refresh #43)
 > **Sources:** Official provider pricing pages — scraped/verified on date above.
-> ✅ **Refresh #42:** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages. **No pricing or lineup changes** for Anthropic or Mistral since refresh #41 (Dec 3) — every active/legacy price and deprecation date matches exactly. 🆕 **OpenAI:** one newly-published feature-level deprecation — GPT-5.2, GPT-5.4, and GPT-5.4 mini running **EU data residency with `service_tier: fast`/`priority`** are deprecated (notice Nov 18, 2026), shutting down **January 11, 2027**; this is a narrow endpoint-configuration change, not a model-wide shutdown, and doesn't affect global pricing. All other OpenAI pricing (GPT-6.2 Astra/Sol, GPT-6.1 Terra, GPT-6 Luna/Cyber/Rosalind, Images 2.6, Realtime 2.1) is unchanged.
+> ✅ **Refresh #43:** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages. **No pricing or lineup changes** for Anthropic or Mistral since refresh #42 (Dec 7) — every active/legacy price and deprecation date matches exactly. 🆕 **OpenAI:** GPT-6.3 Astra launched **December 11, 2026**, OpenAI's new flagship, replacing GPT-6.2 Astra in the model catalog's highlighted lineup about a month after GPT-6.2 Astra's "lukewarm reception" (per OpenAI/CNBC). Same $8/$40 per MTok price; adds native audio+video understanding and a persistent reasoning mode (works up to 24h on one task). Supports Fast mode but not Ultrafast. GPT-6.2 Astra remains fully active and priced. Also confirmed: the `gpt-5`/`gpt-5-mini`/`gpt-5-nano`/`gpt-5-pro`/`o3`/`o3-pro` family's December 11, 2026 shutdown date has now passed (requests fail) and OpenAI's self-serve fine-tuning cutoff was reached today (Dec 15, 2026).
+> ✅ **Refresh #42 (2026-12-07):** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages. **No pricing or lineup changes** for Anthropic or Mistral since refresh #41 (Dec 3) — every active/legacy price and deprecation date matches exactly. 🆕 **OpenAI:** one newly-published feature-level deprecation — GPT-5.2, GPT-5.4, and GPT-5.4 mini running **EU data residency with `service_tier: fast`/`priority`** are deprecated (notice Nov 18, 2026), shutting down **January 11, 2027**; this is a narrow endpoint-configuration change, not a model-wide shutdown, and doesn't affect global pricing. All other OpenAI pricing (GPT-6.2 Astra/Sol, GPT-6.1 Terra, GPT-6 Luna/Cyber/Rosalind, Images 2.6, Realtime 2.1) is unchanged.
 > ✅ **Refresh #41 (2026-12-03):** Re-verified Anthropic, OpenAI, and Mistral against their live pricing/model pages (first refresh since Oct 12). 🆕 **Anthropic:** Claude Fable 5.2 / Mythos 5.2 launched (Nov 9) at $8/$40, replacing Fable 5.1/Mythos 5.1; Claude Sonnet 4.5 is now RETIRED (Nov 30 date passed); Claude Opus 4.5 newly deprecated (retires Jan 22, 2027). 🆕 **OpenAI:** GPT-6.2 Astra/Sol launched (Nov 17) plus GPT-6.1 Terra, replacing GPT-6 Astra/6.1 Sol/5.6 Terra; GPT-6 Cyber and GPT-6 Rosalind are now live; GPT-4o/4o mini/4.1/4.1 mini newly deprecated (shut down Jan 14, 2027); `gpt-5`/`o3`/`o3-pro` family shuts down Dec 11, 2026 (8 days away). 🆕 **Mistral:** Large 4 is now GA ($0.70/$2.10); Large 3 and Medium 3.5 newly deprecated → Large 4; Codestral newly deprecated with no replacement listed; GLM-5.4 and DeepSeek V4.1 Flash added to the platform.
 
 ---
@@ -44,29 +45,27 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 
 | Model | Input ($/MTok) | Cached Input ($/MTok) | Output ($/MTok) | Context Window | Availability |
 |---|---|---|---|---|---|
-| 🆕 **GPT-6.2 Astra** *(New Flagship — Released Nov 17, 2026)* | $8.00 / $16.00* | $0.40 / $0.80* | $40.00 / $60.00* | **1.05M tokens** | ChatGPT Work/Codex, API, Azure/Foundry, AWS Bedrock |
-| 🆕 **GPT-6.2 Sol** *(Released Nov 17, 2026 — replaces GPT-6.1 Sol)* | $2.00 / $4.00* | $0.10 / $0.20* | $10.00 / $15.00* | **1.05M tokens** | ChatGPT Work, Codex, API |
-| 🆕 **GPT-6.1 Terra** *(New — 50% cheaper than GPT-5.6 Terra)* | $1.00 | $0.05 | $5.00 | **1.05M tokens** | API |
-| **GPT-6 Astra** *(🔄 replaced by GPT-6.2 Astra — still active)* | $10.00 / $20.00* | $1.00 / $2.00* | $50.00 / $75.00* | **1.05M tokens** | ChatGPT, API, Azure/Foundry, AWS Bedrock |
+| 🆕 **GPT-6.3 Astra** *(New Flagship — Released Dec 11, 2026)* | $8.00 / $16.00* | $0.40 / $0.80* | $40.00 / $60.00* | **1.05M tokens** | ChatGPT Plus/Pro/Business, Codex, GitHub Copilot, API |
+| **GPT-6.2 Astra** *(🔄 replaced by GPT-6.3 Astra — still active)* | $8.00 / $16.00* | $0.40 / $0.80* | $40.00 / $60.00* | **1.05M tokens** | ChatGPT Work/Codex, API, Azure/Foundry, AWS Bedrock |
+| **GPT-6.2 Sol** *(✅ confirmed unchanged — replaces GPT-6.1 Sol)* | $2.00 / $4.00* | $0.10 / $0.20* | $10.00 / $15.00* | **1.05M tokens** | ChatGPT Work, Codex, API |
+| **GPT-6.1 Terra** *(✅ confirmed unchanged — 50% cheaper than GPT-5.6 Terra)* | $1.00 | $0.05 | $5.00 | **1.05M tokens** | API |
+| **GPT-6 Astra** *(🔄 replaced by GPT-6.2/6.3 Astra — still active)* | $10.00 / $20.00* | $1.00 / $2.00* | $50.00 / $75.00* | **1.05M tokens** | ChatGPT, API, Azure/Foundry, AWS Bedrock |
 | **GPT-6.1 Sol** *(🔄 replaced by GPT-6.2 Sol — still active)* | $2.00 / $4.00* | $0.10 / $0.20* | $10.00 / $15.00* | **1.05M tokens** | ChatGPT Work, Codex, API, GitHub Copilot |
 | **GPT-6 Luna** *(✅ confirmed unchanged)* | $0.10 / $0.20* | $0.01 / $0.02* | $0.50 / $0.75* | **1.05M tokens** | ChatGPT Work/Codex/Free-Go desktop, API |
-| 🆕 **GPT-6 Cyber** *(Launched ~Nov 2026 — supersedes GPT-5.6 Cyber)* | $20.00 | $2.00 | $100.00 | ~1.05M tokens | Vetted access (Daybreak) |
-| 🆕 **GPT-6 Rosalind** *(Life Sciences, relaunched ~Oct 30, 2026 — up from $5/$25)* | $10.00 | $1.00 | $50.00 | — | Trusted-access program only |
-| ⚠️ **GPT-4o / GPT-4o mini / GPT-4.1 / GPT-4.1 mini** *(newly deprecated — shut down Jan 14, 2027)* | $2.00–$2.50 | $0.10–$0.50 | $0.60–$8.00 | up to 1.04M tokens | API (migrate to GPT-6 Luna) |
-| ⚠️ o3 / o3-pro / gpt-5 family *(shuts down Dec 11, 2026)* | $2.00 / $20.00 | $0.50 / — | $8.00 / $80.00 | 200K tokens | API — migrate now |
+| **GPT-6 Cyber** *(✅ confirmed unchanged — supersedes GPT-5.6 Cyber)* | $20.00 | $2.00 | $100.00 | ~1.05M tokens | Vetted access (Daybreak) |
+| **GPT-6 Rosalind** *(✅ confirmed unchanged — Life Sciences)* | $10.00 | $1.00 | $50.00 | — | Trusted-access program only |
+| ⚠️ **GPT-4o / GPT-4o mini / GPT-4.1 / GPT-4.1 mini** *(deprecated — shuts down Jan 14, 2027)* | $2.00–$2.50 | $0.10–$0.50 | $0.60–$8.00 | up to 1.04M tokens | API (migrate to GPT-6 Luna) |
+| ❌ o3 / o3-pro / gpt-5 family *(SHUT DOWN Dec 11, 2026)* | $2.00 / $20.00 | $0.50 / — | $8.00 / $80.00 | 200K tokens | API — requests now fail, migrate immediately |
 
+> 🆕 **December 11, 2026 — GPT-6.3 Astra launched**, OpenAI's new flagship, replacing GPT-6.2 Astra in the model catalog about a month after GPT-6.2 Astra's "lukewarm reception." Same $8/$40 price as GPT-6.2 Astra; adds native audio+video understanding and a persistent reasoning mode (works up to 24h on one task in Codex/Responses API). Supports Fast mode but **not** Ultrafast. GPT-6.2 Astra remains fully active and priced (including Ultrafast), just no longer the headline flagship.
 > ⚠️ **GPT-5.6 Terra, GPT-5.6 Sol, GPT-5.6 Luna, and GPT-5.6 Cyber no longer appear on OpenAI's live pricing/model pages** — superseded by GPT-6.1 Terra, GPT-6.2 Sol, GPT-6 Luna, and GPT-6 Cyber respectively. No formal deprecation notice published for them yet; treat as superseded.
-> 🆕 **November 17, 2026 — GPT-6.2 Astra and GPT-6.2 Sol launched**, OpenAI's new flagship pair. Astra: $8/$40 per MTok (20% cheaper than GPT-6 Astra) with a deeper 0.05× cache discount. Sol: $2/$10, same price as GPT-6.1 Sol it replaces.
-> 🆕 **GPT-6.1 Terra launched**, a new 50%-cheaper flagship-tier model ($1.00/$5.00 vs. GPT-5.6 Terra's $2.00/$12.00), replacing GPT-5.6 Terra as OpenAI's balanced/"Default" model.
-> 🆕 **GPT-6 Cyber launched**, supersedes GPT-5.6 Cyber with a 51% relative ExploitGym improvement (Daybreak trusted access).
-> 🆕 **GPT-Rosalind relaunched as GPT-6 Rosalind** (~Oct 30, 2026) at $10/$50 (up from $5/$25), running on GPT-6 Astra-class weights for vetted life-sciences organizations.
-> ⚠️ **GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini are newly deprecated** (notice Oct 14, 2026) — shut down **January 14, 2027** → migrate to `gpt-6-luna`.
-> ⚠️ **`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, `o3-pro` shut down December 11, 2026** (8 days away) → `gpt-6.2-sol` / `gpt-6.1-terra` / `gpt-6-luna`.
+> ⚠️ **GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini are deprecated** (notice Oct 14, 2026) — shut down **January 14, 2027** → migrate to `gpt-6-luna`.
+> ❌ **`gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, `o3-pro` officially shut down December 11, 2026** — the date has passed; requests now fail → `gpt-6.2-sol` / `gpt-6.1-terra` / `gpt-6-luna`.
 > 🆕 **GPT-Image-2.6 Sunburst/Flare launched** (~Nov 2026, same price as 2.5); **GPT-Image-2 now deprecated** (shuts down Feb 10, 2027).
 > 💡 Batch API: 50% off all models · Cached inputs: 90–95% off · Regional processing: +10% uplift
 > *GPT-6.x long-context pricing (>~272K tokens): standard × 2 input / × 1.5 output
 > 🔧 **Tools pricing confirmed unchanged:** Web Search $10/1K calls · Computer Use (`computer-use-preview`) $1.50/$6.00 · Containers $0.03–$1.92 per 20-min session · File Search $0.10/GB-day + $2.50/1K calls · GPT-Live-1.1 sessions $0.05/min active, $0.02/min standby · Agents API no extra fee · Decisions API $0.10/MTok input only.
-> ✅ Re-verified December 3, 2026 against the live `developers.openai.com/api/docs/pricing`, `/api/docs/models`, and `/api/docs/deprecations` — see openai.md for the complete deprecation list, including the Dec 15, 2026 fine-tuning cutoff and newly-published Feb/Jun 2027 shutdown waves.
+> ✅ Re-verified December 15, 2026 against the live `developers.openai.com/api/docs/pricing`, `/api/docs/models`, `/api/docs/models/all`, and `/api/docs/deprecations` — see openai.md for the complete deprecation list, including the Dec 15, 2026 fine-tuning cutoff and newly-published Feb/Jun 2027 shutdown waves.
 
 **Multimodal / Specialized:**
 
@@ -164,7 +163,7 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 | Provider | Tier | File | Description |
 |---|---|---|---|
 | Anthropic | 1 | [anthropic.md](./anthropic.md) | Full model cards — ✅ Re-verified Dec 3: added Claude Fable 5.2/Mythos 5.2 (new flagship, Nov 9); Sonnet 4.5 now retired; Opus 4.5 newly deprecated |
-| OpenAI | 1 | [openai.md](./openai.md) | Full model cards — ✅ Re-verified Dec 3: added GPT-6.2 Astra/Sol and GPT-6.1 Terra (new flagship family, Nov 17); GPT-6 Cyber/Rosalind now live; GPT-4o/4.1 family newly deprecated |
+| OpenAI | 1 | [openai.md](./openai.md) | Full model cards — ✅ Re-verified Dec 15: GPT-6.3 Astra launched (Dec 11), new flagship, replaces GPT-6.2 Astra (still active); `gpt-5`/`o3` family confirmed shut down |
 | Google Gemini | 1 | [gemini.md](./gemini.md) | Full model cards incl. Gemini 3.5 Flash (new flagship), 3.1 Flash-Lite stable GA, 2.0 Flash deprecation — *not re-verified this refresh* |
 | Mistral AI | 1 | [mistral.md](./mistral.md) | Full model cards — ✅ Re-verified Dec 3: Mistral Large 4 now GA ($0.70/$2.10); Large 3/Medium 3.5/Codestral newly deprecated; GLM-5.4 and DeepSeek V4.1 Flash added |
 | OpenRouter Picks | 2 | [openrouter-picks.md](./openrouter-picks.md) | One best-performing model per Tier 2 provider, all via OpenRouter — *not re-verified this refresh* |
@@ -206,7 +205,8 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 | Model | Status | Input ($/MTok) | Output ($/MTok) | Migration Target |
 |---|---|---|---|---|
 | ❌ **Videos API, sora-2, sora-2-pro** | ❌ **SHUT DOWN September 24, 2026 (date passed) — no replacement listed** | $0.10–$0.70/sec | — | None announced |
-| 🆕 🔄 GPT-6 Astra | **REPLACED** by GPT-6.2 Astra (Nov 17, 2026) — still fully active | $10.00 | $50.00 | → GPT-6.2 Astra ($8/$40, 20% cheaper, deeper cache discount) |
+| 🆕 🔄 GPT-6.2 Astra | **REPLACED** by GPT-6.3 Astra (Dec 11, 2026) — still fully active, including Ultrafast | $8.00 | $40.00 | → GPT-6.3 Astra (same price; adds native audio/video understanding + persistent reasoning mode) |
+| 🔄 GPT-6 Astra | **REPLACED** by GPT-6.2 Astra (Nov 17, 2026), itself now replaced by GPT-6.3 Astra — still fully active | $10.00 | $50.00 | → GPT-6.3 Astra ($8/$40, 20% cheaper, deeper cache discount) |
 | 🆕 🔄 GPT-6.1 Sol | **REPLACED** by GPT-6.2 Sol (Nov 17, 2026) — still fully active | $2.00 | $10.00 | → GPT-6.2 Sol (same price) |
 | 🆕 ⚠️ GPT-4o / GPT-4o mini / GPT-4.1 / GPT-4.1 mini | **Newly DEPRECATED (notice Oct 14, 2026) — shuts down January 14, 2027** | $0.15–$2.50 | $0.60–$8.00 | → `gpt-6-luna` |
 | 🆕 ⚠️ GPT-Image-2 | **Newly DEPRECATED (notice Nov 10, 2026) — shuts down February 10, 2027** | $4.00 | $15.00 | → GPT-Image-2.6 Sunburst/Flare |
@@ -215,8 +215,8 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 | 🔄 GPT-6 Sol | **REPLACED** by GPT-6.1 Sol (Sept 29, 2026, DevDay) — removed from pricing/model catalog after just 7 days | $2.00 | $10.00 | → GPT-6.1 Sol → GPT-6.2 Sol |
 | 🆕 ⚠️ **gpt-5.3-codex, gpt-5.1, gpt-5.4-nano** | **DEPRECATED Oct 1, 2026 — shuts down April 1, 2027** | $1.75 / — / $0.20 | $14.00 / — / $1.25 | → **`gpt-6.2-sol`** (codex, 5.1 — updated this refresh; `gpt-6-sol` itself is now retired) / `gpt-6-luna` (nano) |
 | 🆕 ⚠️ **tts-1, tts-1-hd, old gpt-4o-mini-tts snapshots** | **DEPRECATED Oct 1, 2026 — shuts down January 6, 2027** | — | — | → `gpt-realtime-2.1-mini` |
-| ⚠️ **gpt-5-2025-08-07, gpt-5-mini, gpt-5-nano, gpt-5-pro (dated snapshots)** | **DEPRECATED — Shuts down December 11, 2026** (8 days away; notice issued June 11, 2026) | — | — | → **`gpt-6.2-sol`** / **`gpt-6.1-terra`** / `gpt-6-luna` (updated mapping this refresh) |
-| ⚠️ **o3-2025-04-16, o3-pro-2025-06-10 (dated snapshots)** | **DEPRECATED — Shuts down December 11, 2026** (8 days away) | $2.00 / $20.00 | $8.00 / $80.00 | → **`gpt-6.2-sol`** (o3) / `gpt-6.2-sol` `reasoning.mode: pro` (o3-pro) |
+| ❌ **gpt-5-2025-08-07, gpt-5-mini, gpt-5-nano, gpt-5-pro (dated snapshots)** | **SHUT DOWN December 11, 2026** (date passed; notice issued June 11, 2026) | — | — | → **`gpt-6.2-sol`** / **`gpt-6.1-terra`** / `gpt-6-luna` |
+| ❌ **o3-2025-04-16, o3-pro-2025-06-10 (dated snapshots)** | **SHUT DOWN December 11, 2026** (date passed) | $2.00 / $20.00 | $8.00 / $80.00 | → **`gpt-6.2-sol`** (o3) / `gpt-6.2-sol` `reasoning.mode: pro` (o3-pro) |
 | 🆕 ⚠️ **GPT-4o, GPT-4o mini, GPT-4.1, GPT-4.1 mini** | **DEPRECATED (notice Oct 14, 2026) — shuts down January 14, 2027** | $0.15–$2.50 | $0.60–$8.00 | → `gpt-6-luna` |
 | 🆕 ⚠️ **gpt-5.5-cyber-preview** | **DEPRECATED (notice Nov 5, 2026) — shuts down February 1, 2027** | — | — | → most capable cyber model available (`gpt-6-cyber` for Daybreak) |
 | 🆕 ⚠️ **GPT-Image-2** | **DEPRECATED (notice Nov 10, 2026) — shuts down February 10, 2027** | $4.00 | $15.00 | → `gpt-image-2.6-sunburst`/`flare` |
@@ -298,6 +298,10 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 
 | Date | Provider | Model | Change |
 |---|---|---|---|
+| 2026-12-15 | OpenAI | **GPT-6.3 Astra** | 🆕 **LAUNCHED** (Dec 11, 2026) — new flagship, replaces GPT-6.2 Astra in the catalog's highlighted lineup. Same $8/$40 per MTok price; adds native audio+video understanding and a persistent reasoning mode (up to 24h). Supports Fast mode, not Ultrafast. GPT-6.2 Astra now 🔄 REPLACED (still fully active, including Ultrafast). |
+| 2026-12-15 | OpenAI | **gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, o3-pro** | ❌ **CONFIRMED SHUT DOWN** — the December 11, 2026 shutdown date has passed; requests to these model IDs now fail. |
+| 2026-12-15 | OpenAI | **Self-serve fine-tuning** | ℹ️ Job creation access restricted as of today — the cutoff OpenAI moved up from Jan 6, 2027 to Dec 15, 2026 has been reached. Inference on existing fine-tuned models continues. |
+| 2026-12-15 | Anthropic / Mistral | — | ✅ Re-verified against live pricing/model pages — no changes since the Dec 7 refresh. |
 | 2026-12-07 | OpenAI | **GPT-5.2, GPT-5.4, GPT-5.4 mini (EU residency + Fast/Priority)** | ⚠️ **NEWLY DEPRECATED** (notice Nov 18, 2026) — feature-level deprecation shutting down January 11, 2027; affects only EU data-residency endpoints on `service_tier: fast`/`priority`, migrate to the same models on EU residency + Standard tier, or to GPT-6.2. Global pricing unaffected. Anthropic and Mistral unchanged this refresh. |
 | 2026-12-03 | Anthropic | **Claude Fable 5.2, Claude Mythos 5.2** | 🆕 **LAUNCHED** (Nov 9, 2026) — new flagship pair, $8.00/$40.00 per MTok (20% cheaper than Fable 5.1/Mythos 5.1's $10/$50), same 0.025× cache-read multiplier at $0.20/MTok. Fable 5.1/Mythos 5.1 now 🔄 REPLACED (still active). |
 | 2026-12-03 | Anthropic | **Claude Sonnet 4.5** | ⚠️ **RETIRED** — its Nov 30, 2026 retirement date has passed on Anthropic-operated platforms (still available, deprecated, on Amazon Bedrock `bedrock-runtime`). |
@@ -376,6 +380,8 @@ Up-to-date pricing and specifications for large language models from **Anthropic
 ---
 
 ## ℹ️ Notes
+- 📝 **December 15, 2026 (refresh #43):** Re-verified Anthropic, OpenAI, and Mistral directly against live pricing/model/deprecation pages. **OpenAI:** GPT-6.3 Astra launched (Dec 11, 2026), the new flagship, replacing GPT-6.2 Astra in the model catalog's highlighted lineup at the same $8/$40 per MTok price — adds native audio+video understanding and a persistent reasoning mode (up to 24h); GPT-6.2 Astra remains fully active (now 🔄 replaced, still has Ultrafast); the `gpt-5`/`gpt-5-mini`/`gpt-5-nano`/`gpt-5-pro`/`o3`/`o3-pro` family's Dec 11, 2026 shutdown date has passed (confirmed retired); self-serve fine-tuning job creation access was restricted today per the cutoff moved up to Dec 15, 2026. **Anthropic:** No changes — full active lineup and deprecations table re-confirmed byte-for-byte against the Dec 7 refresh. **Mistral:** No changes — full pricing and deprecations table re-confirmed; the Magistral Small/Medium GA-vs-retired discrepancy remains unresolved. Google Gemini and OpenRouter Picks tables were **not** re-verified this cycle and reflect prior figures.
+- 📝 **December 7, 2026 (refresh #42):** Re-verified Anthropic, OpenAI, and Mistral directly against live pricing/model/deprecation pages. **Anthropic and Mistral:** No changes since the Dec 3 refresh. **OpenAI:** one newly-published feature-level deprecation — GPT-5.2, GPT-5.4, and GPT-5.4 mini running EU data residency with `service_tier: fast`/`priority` are deprecated (notice Nov 18, 2026), shutting down January 11, 2027; a narrow endpoint-configuration change that doesn't affect global pricing. Google Gemini and OpenRouter Picks tables were **not** re-verified this cycle and reflect prior figures.
 - 📝 **December 3, 2026 (refresh #41):** First refresh since October 12. Re-verified Anthropic, OpenAI, and Mistral directly against live pricing/model/deprecation pages. **Anthropic:** Claude Fable 5.2/Mythos 5.2 launched (Nov 9) replacing Fable 5.1/Mythos 5.1; Claude Sonnet 4.5 is now retired (Nov 30 date passed); Claude Opus 4.5 newly deprecated (retires Jan 22, 2027). **OpenAI:** GPT-6.2 Astra/Sol and GPT-6.1 Terra launched (Nov 17 / ~Nov 2026), replacing GPT-6 Astra, GPT-6.1 Sol, and GPT-5.6 Terra; GPT-6 Cyber and GPT-6 Rosalind are now live; GPT-4o/4o mini/4.1/4.1 mini newly deprecated (shut down Jan 14, 2027); the `gpt-5`/`o3`/`o3-pro` family shuts down Dec 11, 2026; GPT-5.6 Terra/Sol/Luna/Cyber no longer appear on OpenAI's redesigned pricing pages with no formal deprecation notice yet. **Mistral:** Large 4 reached GA (Nov 5) at a settled $0.70/$2.10 price; Large 3 and Medium 3.5 newly deprecated (→ Large 4); Codestral newly deprecated with no replacement listed; GLM-5.4, GLM 5.3 Flash, and DeepSeek V4.1 Flash 1017 added to the platform; OCR 3's status corrected from legacy to confirmed-active. Google Gemini and OpenRouter Picks tables were **not** re-verified this cycle and reflect prior figures.
 - All prices are in **USD** per million tokens (MTok) unless stated otherwise.
 - **Batch API discounts (50%)** apply at Anthropic, OpenAI, Mistral, and Google Gemini.
