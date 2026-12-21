@@ -1,16 +1,58 @@
 # 🔵 Mistral AI — Model Cards
 
-> **Last updated:** 2026-12-15
-> **Source:** https://docs.mistral.ai/inference/pricing · https://docs.mistral.ai/models · https://docs.mistral.ai/models/overview · https://docs.mistral.ai/inference/model-lifecycle · https://mistral.ai/pricing/ · https://docs.mistral.ai/models/mistral-large-4-0
-> **Scraped / verified:** 2026-12-15 — ✅ Re-fetched the live `docs.mistral.ai/inference/pricing`, `docs.mistral.ai/models/overview`, and `mistral.ai/pricing` pages directly. **No pricing, lineup, or deprecation-table changes since the Dec 7 refresh** — every generalist/OCR/audio/embedding price (Mistral Large 4 $0.70/$2.10, GLM-5.4 $1.40/$4.40, GLM 5.3 Flash $0.15/$0.50, DeepSeek V4.1 Flash 1017 $0.30/$1.20, etc.) and the full deprecated-&-retired table match the prior refresh exactly, including Codestral's upcoming Dec 31, 2026 retirement and Mistral Large 3 / Medium 3.5's Apr 30, 2027 retirement. The unresolved Magistral Small/Medium discrepancy (see below) also persists unchanged: the official site still lists both as GA, unversioned models at the same $0.50/$1.50 and $2.00/$5.00 prices, with no new official announcement found explaining the relaunch. ℹ️ Mistral's news since Dec 7 (Content authenticity/detection tools, Dec 2; a €3B Series D raise at a >€21B valuation; the Le Chonk open-weight release for agentic coding/cybersecurity; a Mozilla/Firefox Smart Window partnership; an NVIDIA collaboration on AI-native engineering workflows; new Clipstral multimodal embedding model and Crashstral physics model) are product, funding, and research announcements with no changes to API pricing for the tracked model lineup.
+> **Last updated:** 2026-12-21
+> **Source:** https://docs.mistral.ai/inference/pricing · https://docs.mistral.ai/models · https://docs.mistral.ai/models/overview · https://docs.mistral.ai/inference/model-lifecycle · https://mistral.ai/pricing/ · https://docs.mistral.ai/models/mistral-large-4-0 · https://mistral.ai/news/mistral-5/ · https://docs.mistral.ai/models/mistral-5-flash · https://docs.mistral.ai/models/mistral-5-nano
+> **Scraped / verified:** 2026-12-21 — ✅ Re-fetched the live `docs.mistral.ai/inference/pricing`, `docs.mistral.ai/models/overview`, and `mistral.ai/pricing` pages directly. 🆕 **Mistral 5 Flash and Mistral 5 Nano launched December 17, 2026** — the "NemoChonks," a new open-weight MoE family co-developed with NVIDIA's Nemotron Coalition. Flash ($0.21/$0.60/MTok, 422B/24B active) and Nano ($0.105/$0.30/MTok, 95B/6.7B active) are both 🧪 **Public Preview**, 1M-token context, and now feature at the top of Mistral's "Latest models" and "Generalist models" listings — ahead of Mistral Large 4 and GLM-5.4 in prominence, though Large 4 remains the only GA flagship. Covered externally by TechCrunch as Mistral "taking aim at China's open AI dominance." ✅ **Re-confirmed unchanged for everything else:** Mistral Large 4 ($0.70/$2.10), GLM-5.4 ($1.40/$4.40), GLM 5.3 Flash ($0.15/$0.50), DeepSeek V4.1 Flash 1017 ($0.30/$1.20), Mistral Small 4, Ministral 3, Magistral Small/Medium, and the full deprecated-&-retired table match the Dec 15 refresh exactly, including Codestral's Dec 31, 2026 retirement and Mistral Large 3 / Medium 3.5's Apr 30, 2027 retirement. The unresolved Magistral Small/Medium discrepancy (see below) also persists unchanged.
 
 All prices are **USD per million tokens (MTok)** unless noted. Mistral offers a **free experimentation tier** (rate-limited). API and consumer (Vibe) subscriptions are billed **separately**. Batch API gives a flat **50% discount**; cached input tokens reduce cost by up to 90% where published.
 
-> **Mistral's key differentiators:** Native EU data residency (GDPR by default) with regional endpoint choice (+10% uplift), competitive pricing across tiers, Apache 2.0 / Mistral-licensed open-weight models (now including the 1T-parameter Large 4), a growing roster of third-party hosted open models (GLM-5.4, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash), and a 50% batch-processing discount.
+> **Mistral's key differentiators:** Native EU data residency (GDPR by default) with regional endpoint choice (+10% uplift), competitive pricing across tiers, Apache 2.0 / Mistral-licensed open-weight models (the 1T-parameter Large 4, plus the new NVIDIA-codeveloped Mistral 5 Flash/Nano "NemoChonks"), a growing roster of third-party hosted open models (GLM-5.4, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash), and a 50% batch-processing discount.
 
 ---
 
 ## ✅ Active / Recommended Models
+
+### 🆕 Mistral 5 Flash *(Preview — Launched December 17, 2026, with NVIDIA)*
+
+> Open-weight MoE model co-developed with NVIDIA's Nemotron Coalition on the DSX AI Factory platform, pretrained jointly by Mistral and Nemotron teams. Part of the "NemoChonks" — Mistral's new Mistral 5 family, pitched as the best open models ever released pound-for-pound. Balances frontier intelligence, speed, and cost for agentic and coding workloads; Mistral says it rivals DeepSeek/GLM/Qwen's latest models at a fraction of their size.
+
+| Field | Value |
+|---|---|
+| **Provider** | Mistral AI (with NVIDIA / Nemotron Coalition) |
+| **Model ID** | `mistral-5-flash` (v5.0) |
+| **Status** | 🧪 **Public Preview** — released December 17, 2026 |
+| **Input price** | $0.21 / MTok |
+| **Cached input price** | $0.025 / MTok |
+| **Output price** | $0.60 / MTok |
+| **Context window** | 1,000,000 tokens |
+| **Max output** | 256,000 tokens |
+| **Parameters** | 422.1B total, 24.1B active (MoE) + vision encoder |
+| **License** | Mistral Ecosystem Open-Weight License 5 (MEOW-5 — modified MIT; free to use unless hosting the model commercially at scale) |
+| **Weights** | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) |
+| **Tools** | Chat completions, function calling, structured outputs, agents & conversations, built-in connectors, prefix, batching |
+| **Notable** | Scores 40.4 on the Artificial Analysis Intelligence Index among open-weight models; Mistral cites leading open-weight cyberdefense refusal rates; available today on the Mistral platform, OpenRouter, and Mistral Vibe (paid tiers) |
+
+### 🆕 Mistral 5 Nano *(Preview — Launched December 17, 2026, with NVIDIA)*
+
+> Compact sibling of Mistral 5 Flash, built for high-volume, latency- and cost-sensitive reasoning and agentic tasks. Mistral says it outperforms Mistral Large 4 while running over 15× faster and fits on a single NVIDIA Hopper GPU.
+
+| Field | Value |
+|---|---|
+| **Provider** | Mistral AI (with NVIDIA / Nemotron Coalition) |
+| **Model ID** | `mistral-5-nano` (v5.0) |
+| **Status** | 🧪 **Public Preview** — released December 17, 2026 |
+| **Input price** | $0.105 / MTok |
+| **Cached input price** | $0.0125 / MTok |
+| **Output price** | $0.30 / MTok |
+| **Context window** | 1,000,000 tokens |
+| **Max output** | 256,000 tokens |
+| **Parameters** | 95.2B total, 6.7B active (MoE) + vision encoder |
+| **License** | Mistral Ecosystem Open-Weight License 5 (MEOW-5 — modified MIT) |
+| **Weights** | [huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| **Tools** | Chat completions, function calling, structured outputs, agents & conversations, built-in connectors, prefix, batching |
+| **Notable** | Highest malicious-task refusal rate of any frontier open-weight model per Mistral's internal + third-party (CyberSecEval 4, StrongREJECT, JailbreakBench) testing |
+
+---
 
 ### 🆕 Mistral Large 4 *("ML4" — Generally Available since November 5, 2026)*
 
